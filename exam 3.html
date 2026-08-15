@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفحص النظري | المدرب بدر سامي الجبور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt:#1c1e22;
+    --asphalt-2:#26292f;
+    --line-yellow:#f2b705;
+    --go-green:#1b7a4d;
+    --stop-red:#c1272d;
+    --cream:#f4f1ea;
+    --muted:#9aa0a8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    background:var(--asphalt);
+    color:var(--cream);
+    font-family:'IBM Plex Sans Arabic', sans-serif;
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      repeating-linear-gradient(180deg, transparent 0 46px, rgba(242,183,5,0.05) 46px 48px);
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{
+    position:relative; z-index:1;
+    max-width:760px;
+    margin:0 auto;
+    padding:28px 20px 60px;
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    padding-bottom:22px;
+    border-bottom:3px dashed rgba(242,183,5,0.35);
+    margin-bottom:28px;
+  }
+  .badge{ display:flex; align-items:center; gap:12px; }
+  .badge-icon{
+    width:46px; height:46px;
+    background:var(--line-yellow);
+    border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px;
+    color:var(--asphalt);
+    flex-shrink:0;
+    transform:rotate(-3deg);
+  }
+  .badge-text .eyebrow{ font-size:11px; letter-spacing:.12em; color:var(--muted); font-weight:500; }
+  .badge-text .logo-name{
+    font-family:'Tajawal', sans-serif;
+    font-weight:900;
+    font-size:15px;
+    color:var(--muted);
+    letter-spacing:.02em;
+    margin-bottom:2px;
+  }
+  .badge-text .logo-name span{ color:var(--line-yellow); }
+  .badge-text h1{
+    font-family:'Tajawal', sans-serif;
+    font-weight:900;
+    font-size:18px;
+    color:var(--cream);
+    line-height:1.3;
+  }
+  .badge-text h1 span{ color:var(--line-yellow); }
+
+  .breadcrumb{
+    display:flex; align-items:center; gap:8px;
+    font-size:13px; color:var(--muted);
+    margin-bottom:18px;
+  }
+  .breadcrumb .crumb-btn{
+    background:none; border:none; color:var(--muted);
+    cursor:pointer; font-family:'IBM Plex Sans Arabic', sans-serif;
+    font-size:13px; padding:0;
+  }
+  .breadcrumb .crumb-btn:hover{ color:var(--line-yellow); }
+  .breadcrumb .current{ color:var(--cream); font-weight:600; }
+
+  .intro-copy{
+    font-size:14px;
+    color:var(--muted);
+    line-height:1.9;
+    margin-bottom:22px;
+  }
+
+  .cat-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:14px;
+  }
+  @media (max-width:560px){ .cat-grid{grid-template-columns:1fr;} }
+
+  .cat-card{
+    background:var(--asphalt-2);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:14px;
+    padding:20px 16px;
+    cursor:pointer;
+    text-align:right;
+    transition:transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .cat-card:hover{
+    transform:translateY(-3px);
+    border-color:var(--line-yellow);
+    background:#2c2f36;
+  }
+  .cat-card:focus-visible{ outline:3px solid var(--line-yellow); outline-offset:2px; }
+  .cat-num{
+    font-family:'Tajawal', sans-serif;
+    font-weight:900;
+    font-size:26px;
+    color:var(--line-yellow);
+    line-height:1;
+  }
+  .cat-name{ font-family:'Tajawal', sans-serif; font-weight:700; font-size:16px; margin-top:8px; }
+  .cat-meta{ font-size:12px; color:var(--muted); margin-top:4px; }
+
+  .test-grid{ display:flex; flex-direction:column; gap:12px; }
+  .test-card{
+    background:var(--asphalt-2);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex; align-items:center; justify-content:space-between;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease, transform .15s ease;
+  }
+  .test-card:hover{ border-color:var(--line-yellow); background:#2c2f36; transform:translateY(-2px); }
+  .test-card:focus-visible{ outline:3px solid var(--line-yellow); outline-offset:2px; }
+  .test-left{ display:flex; align-items:center; gap:12px; }
+  .test-num{
+    width:38px; height:38px; border-radius:10px;
+    background:rgba(242,183,5,0.12);
+    color:var(--line-yellow);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Tajawal', sans-serif; font-weight:900; font-size:16px;
+    flex-shrink:0;
+  }
+  .test-name{ font-family:'Tajawal', sans-serif; font-weight:700; font-size:15px; }
+  .test-meta{ font-size:12px; color:var(--muted); margin-top:2px; }
+  .test-arrow{ color:var(--muted); font-size:18px; }
+
+  .view-tabs{ display:flex; gap:8px; margin-bottom:18px; }
+  .tab-btn{
+    font-family:'IBM Plex Sans Arabic', sans-serif;
+    font-weight:600; font-size:13px;
+    background:var(--asphalt-2);
+    color:var(--muted);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:999px;
+    padding:8px 18px;
+    cursor:pointer;
+    transition:border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .tab-btn:hover{ color:var(--cream); }
+  .tab-btn.active{ background:rgba(242,183,5,0.12); border-color:var(--line-yellow); color:var(--line-yellow); }
+
+  .screen{ display:none; }
+  .screen.active{ display:block; }
+
+  .road-progress{
+    position:relative;
+    height:34px;
+    background:#2c2f36;
+    border-radius:999px;
+    overflow:hidden;
+    margin-bottom:26px;
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .road-progress .fill{
+    position:absolute; inset:0 auto 0 0;
+    width:0%;
+    background:linear-gradient(90deg, #145c3b, var(--go-green));
+    transition:width .35s ease;
+  }
+  .road-progress .dashes{
+    position:absolute; inset:0;
+    background-image:repeating-linear-gradient(90deg, var(--line-yellow) 0 14px, transparent 14px 26px);
+    opacity:.5;
+    mix-blend-mode:overlay;
+  }
+  .road-progress .car{
+    position:absolute; top:50%; transform:translate(50%,-50%);
+    font-size:18px;
+    transition:right .35s ease;
+    right:0%;
+  }
+  .progress-label{
+    display:flex; justify-content:space-between;
+    font-size:12px; color:var(--muted);
+    margin-bottom:8px;
+  }
+
+  .q-card{
+    background:var(--asphalt-2);
+    border-radius:16px;
+    padding:26px 22px;
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .q-eyebrow{ font-size:11px; color:var(--line-yellow); letter-spacing:.1em; font-weight:600; margin-bottom:10px; }
+  .q-sign{
+    background:#fff;
+    border-radius:12px;
+    width:150px; height:150px;
+    margin:0 auto 18px;
+    display:flex; align-items:center; justify-content:center;
+    padding:10px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.35);
+  }
+  .q-sign svg{ width:100%; height:100%; }
+  .q-text{
+    font-family:'Tajawal', sans-serif;
+    font-weight:700;
+    font-size:19px;
+    line-height:1.6;
+    margin-bottom:20px;
+  }
+  .options{ display:flex; flex-direction:column; gap:10px; }
+  .opt{
+    display:flex; align-items:center; gap:12px;
+    background:#20232a;
+    border:1.5px solid rgba(255,255,255,0.08);
+    border-radius:10px;
+    padding:13px 14px;
+    cursor:pointer;
+    font-size:15px;
+    text-align:right;
+    transition:border-color .15s ease, background .15s ease;
+    color:var(--cream);
+  }
+  .opt:hover{ border-color:rgba(242,183,5,0.5); }
+  .opt.selected{ border-color:var(--line-yellow); background:#2c2814; }
+  .opt.correct{ border-color:var(--go-green); background:#132b20; }
+  .opt.wrong{ border-color:var(--stop-red); background:#2b1414; }
+  .opt .dot{ width:20px; height:20px; border-radius:50%; border:2px solid var(--muted); flex-shrink:0; }
+  .opt.selected .dot{ border-color:var(--line-yellow); background:var(--line-yellow); }
+  .opt.correct .dot{ border-color:var(--go-green); background:var(--go-green); }
+  .opt.wrong .dot{ border-color:var(--stop-red); background:var(--stop-red); }
+
+  .nav-row{ display:flex; justify-content:space-between; align-items:center; margin-top:22px; }
+  .btn{
+    font-family:'Tajawal', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    padding:12px 22px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    transition:opacity .15s ease, transform .15s ease;
+  }
+  .btn:disabled{ opacity:.35; cursor:not-allowed; }
+  .btn:not(:disabled):hover{ transform:translateY(-1px); }
+  .btn-primary{ background:var(--line-yellow); color:var(--asphalt); }
+  .btn-ghost{ background:transparent; color:var(--muted); }
+  .btn-ghost:hover{ color:var(--cream); }
+
+  .result-card{
+    background:var(--asphalt-2);
+    border-radius:18px;
+    padding:36px 26px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .result-icon{
+    width:78px; height:78px;
+    border-radius:50%;
+    margin:0 auto 18px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:34px;
+  }
+  .result-icon.pass{ background:rgba(27,122,77,0.18); border:3px solid var(--go-green); }
+  .result-icon.fail{ background:rgba(193,39,45,0.18); border:3px solid var(--stop-red); }
+  .result-title{ font-family:'Tajawal', sans-serif; font-weight:900; font-size:24px; margin-bottom:6px; }
+  .result-score{ font-family:'Tajawal', sans-serif; font-weight:900; font-size:44px; color:var(--line-yellow); margin:14px 0 4px; }
+  .result-sub{ font-size:13px; color:var(--muted); margin-bottom:26px; }
+  .review-list{ text-align:right; margin-top:24px; display:flex; flex-direction:column; gap:10px; }
+  .review-item{ background:#20232a; border-radius:10px; padding:12px 14px; font-size:13px; border-right:4px solid var(--muted); }
+  .review-item.ok{ border-right-color:var(--go-green); }
+  .review-item.bad{ border-right-color:var(--stop-red); }
+  .review-q{ font-weight:600; margin-bottom:4px; }
+  .review-a{ color:var(--muted); }
+
+  footer{ text-align:center; margin-top:40px; font-size:12px; color:var(--muted); line-height:1.8; }
+  footer strong{ color:var(--line-yellow); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="badge">
+      <div class="badge-icon">🚦</div>
+      <div class="badge-text">
+        <div class="logo-name">المدرب <span>بدر سامي</span></div>
+        <h1>الفحص النظري <span>التجريبي</span></h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- Screen 1: category picker -->
+  <section id="screen-home" class="screen active">
+    <p class="intro-copy">اختر الفئة لبدء اختبارها المكوّن من 100 سؤال. النجاح يتطلب إجابة صحيحة عن %70 على الأقل.</p>
+    <div class="view-tabs">
+      <button class="tab-btn active" id="tab-grid">الفئات</button>
+      <button class="tab-btn" id="tab-list">الاختبارات</button>
+    </div>
+    <div class="cat-grid" id="cat-grid"></div>
+    <div class="test-grid" id="exam-list" style="display:none;"></div>
+  </section>
+
+  <!-- Screen 2: quiz -->
+  <section id="screen-quiz" class="screen">
+    <div class="breadcrumb">
+      <button class="crumb-btn" id="crumb-home-2">الفئات</button>
+      <span>›</span>
+      <span class="current" id="crumb-test">—</span>
+    </div>
+    <div class="progress-label">
+      <span id="prog-text">السؤال 1 من 10</span>
+      <span id="prog-cat"></span>
+    </div>
+    <div class="road-progress">
+      <div class="dashes"></div>
+      <div class="fill" id="prog-fill"></div>
+      <div class="car" id="prog-car">🚗</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-eyebrow" id="q-eyebrow">السؤال 1</div>
+      <div class="q-sign" id="q-sign" style="display:none;"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="q-options"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-ghost" id="btn-quit">إنهاء والخروج</button>
+      <button class="btn btn-primary" id="btn-next" disabled>السؤال التالي</button>
+    </div>
+  </section>
+
+  <!-- Screen 4: results -->
+  <section id="screen-result" class="screen">
+    <div class="result-card">
+      <div class="result-icon" id="result-icon">✅</div>
+      <div class="result-title" id="result-title">ناجح!</div>
+      <div class="result-score" id="result-score">8/10</div>
+      <div class="result-sub" id="result-sub">نسبة النجاح 80%</div>
+      <button class="btn btn-primary" id="btn-retry">إعادة الاختبار</button>
+      <button class="btn btn-ghost" id="btn-back-tests">كل الفئات</button>
+      <div class="review-list" id="review-list"></div>
+    </div>
+  </section>
+
+  <footer>
+    إعداد وتدريب <strong>بدر سامي الجبور</strong><br>
+    امتحان تجريبي للتحضير — الأسئلة الرسمية تكون لدى دائرة الترخيص
+  </footer>
+</div>
+
+<script>
+// ---------- Traffic sign icons (stylized, generic renderings) ----------
+const SIGNS = (function(){
+  const RED = '#c1272d', BLUE = '#1a5fb4', BLACK = '#1c1e22', WHITE = '#ffffff', GRAY = '#6b6f76', YELLOWBG = '#fff8e1';
+
+  function svg(inner, vb){ return `<svg viewBox="0 0 ${vb} ${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`; }
+
+  function redCircle(content){
+    return `<circle cx="60" cy="60" r="54" fill="${WHITE}" stroke="${RED}" stroke-width="9"/>${content}`;
+  }
+  function blueCircle(content){
+    return `<circle cx="60" cy="60" r="54" fill="${BLUE}"/>${content}`;
+  }
+  function triangle(content){
+    return `<polygon points="60,8 112,104 8,104" fill="${YELLOWBG}" stroke="${RED}" stroke-width="8" stroke-linejoin="round"/>${content}`;
+  }
+  function invertedTriangle(content){
+    return `<polygon points="8,16 112,16 60,112" fill="${WHITE}" stroke="${RED}" stroke-width="8" stroke-linejoin="round"/>${content}`;
+  }
+  function blueRect(content){
+    return `<rect x="10" y="10" width="100" height="100" rx="10" fill="${BLUE}"/>${content}`;
+  }
+  function numText(n, size=34){
+    return `<text x="60" y="60" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-weight="900" font-size="${size}" fill="${BLACK}">${n}</text>`;
+  }
+
+  const person = (cx,cy,scale=1,color=BLACK) => `
+    <g transform="translate(${cx},${cy}) scale(${scale})">
+      <circle cx="0" cy="-14" r="6" fill="${color}"/>
+      <rect x="-5" y="-8" width="10" height="16" rx="3" fill="${color}"/>
+      <line x1="-5" y1="8" x2="-8" y2="20" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
+      <line x1="5" y1="8" x2="8" y2="20" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
+    </g>`;
+
+  const car = (cx,cy,color=BLACK) => `
+    <g transform="translate(${cx},${cy})">
+      <rect x="-16" y="-8" width="32" height="14" rx="4" fill="${color}"/>
+      <rect x="-9" y="-15" width="18" height="9" rx="3" fill="${color}"/>
+      <circle cx="-9" cy="7" r="4" fill="${color}"/>
+      <circle cx="9" cy="7" r="4" fill="${color}"/>
+    </g>`;
+
+  const ICONS = {
+    stop: () => svg(`<polygon points="35,4 85,4 116,35 116,85 85,116 35,116 4,85 4,35" fill="${RED}"/>
+      <text x="60" y="64" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-weight="900" font-size="26" fill="${WHITE}" letter-spacing="2">STOP</text>`, 120),
+
+    noEntry: () => svg(redCircle(`<rect x="24" y="50" width="72" height="20" rx="4" fill="${RED}"/>`), 120),
+
+    noRightTurn: () => svg(redCircle(`
+      <path d="M35,80 Q35,40 75,40 L75,28 L95,48 L75,68 L75,56 Q50,56 50,80 Z" fill="${BLACK}"/>
+      <line x1="20" y1="20" x2="100" y2="100" stroke="${RED}" stroke-width="8"/>`), 120),
+
+    noParking: () => svg(blueCircle(`<line x1="24" y1="96" x2="96" y2="24" stroke="${RED}" stroke-width="10"/>`), 120),
+
+    noStopping: () => svg(blueCircle(`
+      <line x1="30" y1="30" x2="90" y2="90" stroke="${RED}" stroke-width="9"/>
+      <line x1="90" y1="30" x2="30" y2="90" stroke="${RED}" stroke-width="9"/>`), 120),
+
+    noOvertake: () => svg(redCircle(`${car(45,55,BLACK)}${car(75,55,RED)}`), 120),
+
+    endNoOvertake: () => svg(`<circle cx="60" cy="60" r="54" fill="${WHITE}" stroke="${GRAY}" stroke-width="6"/>
+      ${car(45,55,GRAY)}${car(75,55,BLACK)}
+      <line x1="15" y1="90" x2="45" y2="60" stroke="${GRAY}" stroke-width="4" stroke-dasharray="6,5"/>`, 120),
+
+    endRestriction: () => svg(`<circle cx="60" cy="60" r="54" fill="${WHITE}" stroke="${GRAY}" stroke-width="6"/>
+      <line x1="20" y1="90" x2="100" y2="30" stroke="${BLACK}" stroke-width="6" stroke-dasharray="10,7"/>`, 120),
+
+    speedLimit: (n) => svg(redCircle(numText(n, 32)), 120),
+    minSpeed: (n) => svg(blueCircle(`<circle cx="60" cy="60" r="42" fill="${WHITE}"/>${numText(n,32)}`), 120),
+    heightLimit: (n) => svg(redCircle(`<text x="60" y="52" text-anchor="middle" font-family="Arial" font-weight="900" font-size="26" fill="${BLACK}">${n} م</text>
+      <line x1="30" y1="72" x2="90" y2="72" stroke="${BLACK}" stroke-width="6"/>
+      <polygon points="30,72 38,64 38,80" fill="${BLACK}"/>
+      <polygon points="90,72 82,64 82,80" fill="${BLACK}"/>`), 120),
+    weightLimit: (n) => svg(redCircle(`<text x="60" y="46" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="${BLACK}">${n} طن</text>
+      <rect x="34" y="62" width="52" height="20" rx="3" fill="${BLACK}"/>
+      <circle cx="44" cy="86" r="6" fill="${BLACK}"/><circle cx="76" cy="86" r="6" fill="${BLACK}"/>`), 120),
+
+    arrowUp: () => svg(blueCircle(`<polygon points="60,26 84,58 68,58 68,94 52,94 52,58 36,58" fill="${WHITE}"/>`), 120),
+    arrowUpRight: () => svg(blueCircle(`
+      <polygon points="46,26 66,26 66,50 78,38 90,50 66,74 66,94 46,94" fill="${WHITE}" opacity="0"/>
+      <polygon points="60,26 84,50 70,50 70,60 60,60 60,50 46,50" fill="${WHITE}" transform="rotate(-45 60 60)"/>
+      <polygon points="60,60 84,60 84,44 100,68 84,92 84,76 60,76" fill="${WHITE}"/>`), 120),
+    roundabout: () => svg(blueCircle(`<circle cx="60" cy="60" r="26" fill="none" stroke="${WHITE}" stroke-width="8"/>
+      <polygon points="82,34 96,34 96,48" fill="${WHITE}"/>`), 120),
+
+    yield: () => svg(invertedTriangle(''), 120),
+
+    endPriority: () => svg(`<rect x="20" y="20" width="80" height="80" fill="${WHITE}" stroke="${GRAY}" stroke-width="6" transform="rotate(45 60 60)"/>
+      <line x1="30" y1="90" x2="90" y2="30" stroke="${BLACK}" stroke-width="7" stroke-dasharray="9,6"/>`, 120),
+
+    hospital: () => svg(blueRect(`<rect x="52" y="30" width="16" height="60" fill="${WHITE}"/><rect x="30" y="52" width="60" height="16" fill="${WHITE}"/>`), 120),
+    fuelStation: () => svg(blueRect(`
+      <rect x="38" y="34" width="30" height="52" rx="3" fill="${WHITE}"/>
+      <path d="M68,50 h10 a6,6 0 0 1 6,6 v24 a5,5 0 0 1 -10,0 v-14 h-6" fill="none" stroke="${WHITE}" stroke-width="5" stroke-linecap="round"/>
+      <rect x="44" y="40" width="18" height="12" fill="${BLUE}"/>`), 120),
+    pedestrianMandatory: () => svg(blueRect(person(60,62,2.2,WHITE)), 120),
+    wheelchair: () => svg(blueRect(`
+      <circle cx="55" cy="80" r="16" fill="none" stroke="${WHITE}" stroke-width="6"/>
+      <circle cx="70" cy="40" r="7" fill="${WHITE}"/>
+      <path d="M68,50 v18 h16 M68,60 h-16" stroke="${WHITE}" stroke-width="6" fill="none" stroke-linecap="round"/>`), 120),
+
+    triangleGeneric: () => svg(triangle(`<text x="60" y="88" text-anchor="middle" font-family="Arial" font-weight="900" font-size="46" fill="${BLACK}">!</text>`), 120),
+    sharpCurve: () => svg(triangle(`<path d="M40,92 Q40,52 80,52 L80,40 L98,58 L80,76 L80,64 Q56,64 56,92 Z" fill="${BLACK}"/>`), 120),
+    pedestrianSchool: () => svg(triangle(`${person(48,86,1.15,BLACK)}${person(72,90,0.8,BLACK)}`), 120),
+    slippery: () => svg(triangle(`
+      <path d="M28,72 Q45,58 62,72 T96,72" fill="none" stroke="${BLACK}" stroke-width="6" stroke-linecap="round"/>
+      <path d="M28,88 Q45,74 62,88 T96,88" fill="none" stroke="${BLACK}" stroke-width="6" stroke-linecap="round"/>`), 120),
+    railCrossing: () => svg(triangle(`<circle cx="60" cy="80" r="20" fill="none" stroke="${BLACK}" stroke-width="6"/>
+      <line x1="46" y1="66" x2="74" y2="94" stroke="${BLACK}" stroke-width="6"/>
+      <line x1="74" y1="66" x2="46" y2="94" stroke="${BLACK}" stroke-width="6"/>`), 120),
+    gravel: () => svg(triangle(`<circle cx="45" cy="78" r="6" fill="${BLACK}"/><circle cx="65" cy="90" r="6" fill="${BLACK}"/><circle cx="80" cy="72" r="6" fill="${BLACK}"/>`), 120),
+    animal: () => svg(triangle(`<polygon points="60,58 76,92 44,92" fill="${BLACK}"/>
+      <line x1="52" y1="92" x2="48" y2="100" stroke="${BLACK}" stroke-width="5"/>
+      <line x1="68" y1="92" x2="72" y2="100" stroke="${BLACK}" stroke-width="5"/>
+      <line x1="55" y1="58" x2="50" y2="46" stroke="${BLACK}" stroke-width="4"/>
+      <line x1="65" y1="58" x2="70" y2="46" stroke="${BLACK}" stroke-width="4"/>`), 120),
+    downhill: () => svg(triangle(`<polygon points="34,92 34,80 90,50 90,62" fill="${BLACK}"/><text x="72" y="78" font-family="Arial" font-weight="900" font-size="16" fill="${BLACK}">12%</text>`), 120),
+    roadwork: () => svg(triangle(`${person(56,86,1.1,BLACK)}<line x1="66" y1="68" x2="86" y2="92" stroke="${BLACK}" stroke-width="5" stroke-linecap="round"/><rect x="83" y="90" width="10" height="6" fill="${BLACK}"/>`), 120),
+    crosswind: () => svg(triangle(`
+      <path d="M30,68 h40 a8,8 0 1 0 -8,-8" fill="none" stroke="${BLACK}" stroke-width="6" stroke-linecap="round"/>
+      <path d="M30,86 h50 a8,8 0 1 0 -8,-8" fill="none" stroke="${BLACK}" stroke-width="6" stroke-linecap="round"/>`), 120),
+  };
+
+  return function render(key, param){
+    const fn = ICONS[key];
+    if(!fn) return '';
+    return fn(param);
+  };
+})();
+
+// ---------- Data ----------
+// Each category has multiple tests. Each test is an array of {q, opts, correct}.
+const CATEGORIES = [
+  {
+    id: "private",
+    num: "خصوصي",
+    name: "خصوصي",
+    meta: "سيارات خاصة · 100 سؤال",
+    parts: [
+      {
+        id: "part1",
+        name: "الجزء الأول",
+        meta: "الشواخص والإشارات",
+        questions: [
+      {q:"الإشارة الدائرية الحمراء الحافة وبداخلها خط أفقي أبيض تعني:", opts:["ممنوع الدخول", "ممنوع التجاوز", "قف إلزاميًا"], correct:1},
+        {q:"شاخصة (قف - STOP) توجب على السائق:", opts:["التوقف التام حتى لو بدا الطريق فارغًا", "التبطئة فقط دون توقف كامل", "التجاوز إذا لم تكن هناك مركبات قريبة"], correct:0, sign:"stop"},
+        {q:"الدائرة الحمراء الحافة الفارغة من الداخل تعني عادة:", opts:["ممنوع المرور لجميع المركبات", "أفضلية المرور", "طريق ذو اتجاه واحد"], correct:0},
+        {q:"شاخصة دائرية زرقاء اللون بخط قطري أحمر تدل غالبًا على:", opts:["ممنوع الوقوف", "طريق سريع", "منطقة سكنية"], correct:0, sign:"noParking"},
+        {q:"شاخصة مثلثة الشكل بحواف حمراء تصنف ضمن الشواخص:", opts:["الإلزامية", "التحذيرية", "الإرشادية"], correct:1, sign:"triangleGeneric"},
+        {q:"عند رؤية شاخصة (ممنوع الانعطاف يمينًا)، الواجب:", opts:["الاستمرار للأمام أو الانعطاف يسارًا حسب الحاجة فقط", "الانعطاف يمينًا بحذر", "التوقف نهائيًا وعدم إكمال المسير"], correct:0, sign:"noRightTurn"},
+        {q:"شاخصة تحمل رقمًا داخل دائرة حمراء الحافة تشير إلى:", opts:["الحد الأقصى للسرعة المسموح بها", "عدد الركاب المسموح", "المسافة المتبقية للوجهة"], correct:0, sign:"speedLimit", signParam:"60"},
+        {q:"انتهاء مفعول شاخصة منع تجاوز يُشار إليه عادة بشاخصة:", opts:["مماثلة لكن بخط قطري يدل على الانتهاء", "بنفس الشكل تمامًا دون أي تغيير", "لا توجد شاخصة لذلك"], correct:0, sign:"endNoOvertake"},
+        {q:"شاخصة ممنوع الوقوف والتوقف تختلف عن شاخصة ممنوع الوقوف في أنها:", opts:["تمنع حتى التوقف اللحظي لتحميل أو تنزيل ركاب", "تسمح بالوقوف لفترة قصيرة", "تخص المركبات العمومية فقط"], correct:0, sign:"noStopping"},
+        {q:"عند وجود شاخصة منع دخول لمسار معين، الأصح:", opts:["تجنب الدخول إلى ذلك المسار نهائيًا", "الدخول إذا كان الطريق خاليًا", "الدخول بحذر شديد فقط"], correct:0, sign:"noEntry"},
+      {q:"الشاخصة التحذيرية المثلثة الشكل عمومًا تهدف إلى:", opts:["تنبيه السائق لخطر أو ظرف خاص أمامه", "إعطاء أوامر إلزامية", "تزيين الطريق"], correct:0, sign:"triangleGeneric"},
+        {q:"شاخصة تحذيرية لمنعطف حاد تستوجب من السائق:", opts:["تخفيف السرعة قبل الوصول للمنعطف", "زيادة السرعة لعبوره بسرعة", "تجاهلها إن كان الطريق فارغًا"], correct:0, sign:"sharpCurve"},
+        {q:"شاخصة تحذيرية لعبور مشاة قرب مدرسة تستوجب:", opts:["زيادة الانتباه والتخفيف من السرعة", "تجاهلها خارج أوقات الدوام المدرسي فقط", "التوقف تمامًا في كل الأحوال"], correct:0, sign:"pedestrianSchool"},
+        {q:"شاخصة (طريق زلق) تعني أن على السائق:", opts:["زيادة مسافة الأمان وتخفيف السرعة", "زيادة السرعة لتجاوز المنطقة بسرعة", "لا داعٍ لأي احتياط إضافي"], correct:0, sign:"slippery"},
+        {q:"شاخصة تحذيرية لتقاطع سكة حديد بدون حاجز تستدعي:", opts:["التوقف والتأكد من خلو المسار قبل العبور", "العبور مباشرة دون توقف", "الزيادة بالسرعة لعبور المسار بسرعة"], correct:0, sign:"railCrossing"},
+        {q:"شاخصة تحذيرية لتناثر الحصى على الطريق تعني:", opts:["احتمال انزلاق الإطارات، فينبغي التمهل", "لا تأثير يذكر على القيادة", "يجب زيادة السرعة لتفادي الحصى"], correct:0, sign:"gravel"},
+        {q:"شاخصة تحذيرية لعبور حيوانات تستدعي:", opts:["اليقظة والاستعداد للتوقف المفاجئ", "تجاهلها في الطرق السريعة", "زيادة السرعة لتفادي التأخير"], correct:0, sign:"animal"},
+        {q:"شاخصة تحذيرية لطريق منحدر تستدعي:", opts:["استخدام غيار مناسب والتحكم بالسرعة", "استخدام الغيار المحايد لتوفير الوقود", "زيادة السرعة عند النزول"], correct:0, sign:"downhill"},
+        {q:"شاخصة تحذيرية لأعمال طرق قيد التنفيذ تعني:", opts:["احتمال وجود عمال ومعدات، فيجب تخفيف السرعة", "لا حاجة لأي تغيير في السلوك", "يجب تغيير المسار فورًا دون تحقق"], correct:0, sign:"roadwork"},
+        {q:"شاخصة تحذيرية لرياح جانبية شديدة تخص بشكل خاص:", opts:["المركبات الخفيفة والمرتفعة وذات الأسطح الكبيرة", "المركبات الثقيلة فقط دون غيرها", "لا تخص أي نوع من المركبات"], correct:0, sign:"crosswind"},
+      {q:"الشاخصة الدائرية الزرقاء اللون تصنف عادة ضمن الشواخص:", opts:["الإلزامية", "التحذيرية", "غير المصنفة"], correct:0, sign:"arrowUp"},
+        {q:"شاخصة سهم إلزامي للأمام فقط تعني:", opts:["يجب متابعة السير للأمام دون انعطاف", "يسمح بالانعطاف يمينًا فقط", "يسمح بالانعطاف يسارًا فقط"], correct:0, sign:"arrowUp"},
+        {q:"شاخصة اتجاه إجباري دائري (دوار) تعني:", opts:["وجوب السير باتجاه دوران محدد داخل الدوار", "منع دخول الدوار نهائيًا", "أفضلية مطلقة لكل الداخلين للدوار"], correct:0, sign:"roundabout"},
+        {q:"شاخصة إرشادية لموقع مستشفى تهدف إلى:", opts:["توجيه السائق لأقرب مرفق صحي", "منع المرور بجانب المستشفى", "تحديد سرعة قصوى خاصة"], correct:0, sign:"hospital"},
+        {q:"شاخصة إرشادية لمحطة وقود تصنف ضمن الشواخص:", opts:["الإرشادية", "الإلزامية", "التحذيرية"], correct:0, sign:"fuelStation"},
+        {q:"شاخصة (ممر إلزامي للمشاة) تعني:", opts:["تخصيص هذا الممر لعبور المشاة", "منع المشاة من استخدام هذا الممر", "أنه مخصص للدراجات الهوائية فقط"], correct:0, sign:"pedestrianMandatory"},
+        {q:"شاخصة السرعة الدنيا المسموح بها تعني:", opts:["عدم جواز السير بأقل من السرعة المحددة", "عدم جواز تجاوز السرعة المحددة", "أن السرعة اختيارية بالكامل"], correct:0, sign:"minSpeed", signParam:"40"},
+        {q:"شاخصة نهاية طريق ذي أولوية تعني:", opts:["انتهاء أفضلية المرور التي كانت للسائق", "بداية طريق جديد ذي أولوية", "بداية منطقة ممنوع فيها المرور"], correct:0, sign:"endPriority"},
+        {q:"شاخصة إرشادية لموقف مخصص لذوي الاحتياجات الخاصة تعني:", opts:["حجز هذا الموقف لهذه الفئة تحديدًا", "أنه موقف عام لجميع المركبات", "منع الوقوف في هذا المكان نهائيًا"], correct:0, sign:"wheelchair"},
+        {q:"شاخصة اتجاه إجباري نحو اليمين أو الأمام تعني:", opts:["يمكن للسائق اختيار أحد الاتجاهين المسموحين فقط", "يجب الانعطاف يمينًا حصرًا", "يجب متابعة السير للأمام حصرًا"], correct:0, sign:"arrowUpRight"},
+        ],
+      },
+      {
+        id: "part2",
+        name: "الجزء الثاني",
+        meta: "وسائل الأمان في المركبات والإسعافات الأولية",
+        questions: [
+      {q:"أول إجراء صحيح قبل الانطلاق بالسيارة؟", opts:["ربط حزام الأمان وضبط المرايات والمقعد", "تشغيل الراديو مباشرة", "الانطلاق فورًا لتوفير الوقت"], correct:0},
+        {q:"ما الوثائق التي يجب أن تكون بحوزة السائق أثناء القيادة؟", opts:["رخصة القيادة ورخصة السير سارية المفعول", "لا حاجة لأي وثائق داخل المدينة", "بطاقة العائلة فقط"], correct:0},
+        {q:"قبل الانطلاق، فحص ضغط الإطارات ومستوى الزيت يعتبر:", opts:["إجراء غير ضروري للرحلات القصيرة", "جزءًا من الفحص الدوري لسلامة المركبة", "مضيعة للوقت"], correct:1},
+        {q:"عند اكتشاف عطل في الفرامل، ما الصحيح؟", opts:["الاستمرار بالقيادة بحذر أكبر", "عدم القيادة وإصلاح العطل أولًا", "القيادة بسرعة أقل فقط"], correct:1},
+        {q:"وظيفة حزام الأمان الأساسية هي:", opts:["تقليل خطر الإصابة عند وقوع حادث", "الزينة فقط", "منع سرقة السيارة"], correct:0},
+        {q:"هل يلزم ربط حزام الأمان لجميع الركاب في المركبة الخصوصية؟", opts:["نعم، السائق وجميع الركاب", "السائق فقط", "الركاب الخلفيون فقط"], correct:0},
+        {q:"عند نقل طفل صغير، الأصح استخدام:", opts:["مقعد أمان مخصص للأطفال", "حمله على حضن الراكب الأمامي", "تركه يجلس بحرية بدون حزام"], correct:0},
+        {q:"فحص المرايا الجانبية والخلفية قبل التحرك يهدف إلى:", opts:["تحسين مظهر السيارة فقط", "تقليل المناطق العمياء وزيادة الرؤية", "لا فائدة منه"], correct:1},
+        {q:"عند الشعور بأن السيارة تصدر صوتًا غريبًا أثناء القيادة، الأصح:", opts:["تجاهل الصوت ومتابعة القيادة", "التوقف بأمان وفحص السبب", "زيادة الصوت لتغطية الضجيج"], correct:1},
+        {q:"وثيقة التأمين على المركبة تهدف إلى:", opts:["تغطية الأضرار المحتملة الناتجة عن الحوادث", "لا فائدة عملية منها", "فقط لتجميل ملف السيارة"], correct:0},
+      {q:"عند زيادة سرعة السيارة، مسافة التوقف اللازمة:", opts:["تزداد بشكل ملحوظ", "تقل تلقائيًا", "تبقى ثابتة دون تغيير"], correct:0},
+        {q:"مسافة التوقف الكلية تتكون من:", opts:["مسافة رد الفعل ومسافة الفرملة", "مسافة الفرملة فقط", "مسافة رد الفعل فقط"], correct:0},
+        {q:"على الطريق المبلل، مسافة الفرملة مقارنة بالطريق الجاف تكون:", opts:["أطول بسبب قلة تماسك الإطارات", "أقصر لأن الماء يبرد الفرامل", "لا فرق بينهما"], correct:0},
+        {q:"قاعدة الثانيتين تستخدم لتحديد:", opts:["مسافة الأمان المناسبة خلف المركبة الأمامية", "الوقت اللازم لتغيير المسار فقط", "مدة الوقوف عند الإشارة الحمراء"], correct:0},
+        {q:"في الأحوال الجوية السيئة، يُنصح بزيادة زمن التباعد إلى:", opts:["ثلاث ثوانٍ أو أكثر بدلًا من ثانيتين", "أقل من ثانية واحدة", "لا داعي لأي تعديل"], correct:0},
+        {q:"زيادة سرعة السائق أثناء التعب تؤدي إلى:", opts:["زيادة زمن رد الفعل وخطر الحوادث", "تحسين التركيز", "تقليل مسافة التوقف"], correct:0},
+        {q:"السرعة الزائدة ولو بشكل بسيط عن الحد المسموح:", opts:["قد تزيد بشكل كبير من خطر وقوع الحوادث", "لا تشكل أي خطر إضافي", "تقلل من احتمال الحوادث"], correct:0},
+        {q:"عند الاقتراب من منطقة مدرسية، يجب على السائق:", opts:["تخفيف السرعة وزيادة الانتباه", "الحفاظ على نفس السرعة المعتادة", "زيادة السرعة لعبور المنطقة بسرعة"], correct:0},
+        {q:"عند القيادة خلف مركبة كبيرة، تزداد أهمية مسافة الأمان بسبب:", opts:["صعوبة رؤية الطريق أمامها وزيادة زمن رد الفعل", "عدم وجود أي تأثير يذكر", "أن المركبات الكبيرة تتوقف أسرع دائمًا"], correct:0},
+        {q:"الحمولة الزائدة على المركبة تؤثر على مسافة التوقف بأن:", opts:["تزيدها بسبب زيادة الوزن الكلي", "تقللها لثبات المركبة", "لا تؤثر عليها إطلاقًا"], correct:0},
+      {q:"استخدام الهاتف المحمول أثناء القيادة بدون سماعة يعتبر:", opts:["مخالفة وخطرًا على السلامة", "مسموحًا إذا كانت المكالمة قصيرة", "مسموحًا في الطرق الخالية فقط"], correct:0},
+        {q:"من المؤشرات المبكرة للشعور بالإرهاق أثناء القيادة:", opts:["التثاؤب وضعف التركيز", "زيادة التركيز والانتباه", "لا توجد أي مؤشرات واضحة"], correct:0},
+        {q:"عند الشعور بالنعاس أثناء القيادة، الأصح:", opts:["التوقف بمكان آمن وأخذ قسط من الراحة", "الاستمرار بالقيادة وزيادة السرعة لإنهاء الرحلة", "فتح النافذة فقط كبديل عن التوقف"], correct:0},
+        {q:"تناول الكحول قبل القيادة يؤثر على:", opts:["سرعة رد الفعل وتقدير المسافات والسرعة", "لا يؤثر على القيادة إطلاقًا", "يحسن التركيز أثناء القيادة"], correct:0},
+        {q:"بعض الأدوية المهدئة أو المسكنة قد:", opts:["تؤثر سلبًا على القدرة على القيادة بأمان", "لا علاقة لها بالقيادة إطلاقًا", "تحسن القدرة على التركيز أثناء القيادة"], correct:0},
+        {q:"شرود الذهن أثناء القيادة يعتبر من:", opts:["الأسباب الرئيسية لوقوع الحوادث المرورية", "أمور لا تؤثر على السلامة", "مؤشرات تحسن الأداء"], correct:0},
+        {q:"محاولة ضبط الراديو أو الهاتف أثناء القيادة تعتبر:", opts:["مصدرًا لتشتيت الانتباه يجب تجنبه أثناء الحركة", "أمرًا آمنًا تمامًا", "ضروريًا لتحسين المزاج فقط"], correct:0},
+        {q:"القيادة لساعات طويلة متواصلة بدون راحة تؤدي إلى:", opts:["زيادة التعب وضعف التركيز وارتفاع خطر الحوادث", "تحسين اللياقة البدنية للسائق", "لا تأثير يذكر على الأداء"], correct:0},
+        {q:"عند الشعور بالغضب أو التوتر الشديد أثناء القيادة، الأصح:", opts:["محاولة الهدوء أو التوقف مؤقتًا إن أمكن", "زيادة السرعة للتعبير عن الانفعال", "الاقتراب الشديد من المركبات الأخرى"], correct:0},
+        {q:"تناول وجبة دسمة قبل القيادة مباشرة قد يسبب:", opts:["شعورًا بالخمول يقلل من التركيز", "زيادة اليقظة والتركيز", "لا تأثير له إطلاقًا"], correct:0},
+      {q:"قبل الرجوع للخلف بالسيارة، الأصح:", opts:["الالتفات والتأكد بالعين المباشرة إضافة للمرايات", "الاعتماد على المرايا فقط", "الاعتماد على شخص يرشد دون أي فحص شخصي"], correct:0},
+        {q:"عند ركن السيارة في مكان منحدر، الاحتياط الإضافي المناسب:", opts:["استخدام فرامل اليد وتوجيه العجلات بشكل مناسب", "ترك السيارة بالغيار المحايد دون فرامل يد", "عدم اتخاذ أي احتياط إضافي"], correct:0},
+        {q:"الوقوف بالقرب من ممر مشاة يعتبر عادة:", opts:["مخالفة لأنه يعيق رؤية المشاة والسائقين", "مسموحًا دون قيود", "مسموحًا فقط في المساء"], correct:0},
+        {q:"عند التوقف خلف إشارة حمراء، الأصح:", opts:["التوقف خلف خط التوقف بمكان واضح للسيارات الأخرى", "التوقف داخل التقاطع مباشرة", "عدم التوقف إذا بدا الطريق فارغًا"], correct:0},
+        {q:"ترك مسافة كافية عند الوقوف خلف مركبة أخرى في الإشارة يساعد على:", opts:["تفادي الاصطدام في حال دفع السيارة الأمامية للخلف بغير قصد", "لا فائدة منه", "تقليل استهلاك الوقود فقط"], correct:0},
+        {q:"الوقوف في مكان مخصص لذوي الاحتياجات الخاصة بدون تصريح:", opts:["مخالفة يجب تجنبها", "مسموح لأي سائق", "مسموح لفترة قصيرة فقط"], correct:0},
+        {q:"عند اضطرار السائق للتوقف الطارئ على الطريق السريع، الأصح:", opts:["الانتقال لأقصى يمين الطريق وتشغيل إشارات الخطر", "التوقف في المسار السريع مباشرة", "التوقف دون تشغيل أي إشارة تحذيرية"], correct:0},
+        {q:"عند وجود عطل مفاجئ يستدعي التوقف ليلًا، الأصح إضافة إلى إشارات الخطر:", opts:["وضع مثلث تحذيري خلف المركبة إن توفر", "إطفاء جميع الأضواء", "الوقوف خلف المركبة مباشرة في منتصف الطريق"], correct:0},
+        {q:"قيادة مركبة بإطارات شديدة التآكل تعتبر:", opts:["خطيرة وتزيد من مسافة التوقف واحتمال الانزلاق", "آمنة إذا كانت السرعة منخفضة", "لا تؤثر على السلامة"], correct:0},
+        {q:"عند اصطدام بسيط دون إصابات، من الواجبات الأساسية:", opts:["التأكد من سلامة الجميع وتوثيق الحادث حسب الأصول", "مغادرة الموقع فورًا", "تجاهل الحادث ومتابعة الطريق"], correct:0}
+        ],
+      },
+      {
+        id: "part3",
+        name: "الجزء الثالث",
+        meta: "قوانين المرور والأولوية والعلامات الأرضية",
+        questions: [
+      {q:"عند تقاطع بدون إشارات ضوئية أو لوحات أولوية، الأفضلية غالبًا لـ:", opts:["السيارة القادمة من اليمين", "السيارة الأسرع", "أول سيارة تصل للتقاطع"], correct:0},
+        {q:"عند الاقتراب من دوار (تقاطع دائري)، الأصح:", opts:["إعطاء الأولوية للمركبات الموجودة داخل الدوار", "الدخول مباشرة دون تبطئة", "التوقف تمامًا قبل كل دوار"], correct:0},
+        {q:"عند وجود شاخصة (أعطِ الأولوية)، الواجب:", opts:["التمهل والسماح للمركبات ذات الأولوية بالمرور أولًا", "المرور مباشرة دون تبطئة", "التوقف توقفًا تامًا دائمًا"], correct:0, sign:"yield"},
+        {q:"عند الانعطاف يسارًا في تقاطع مزدحم، الأصح:", opts:["إعطاء الأولوية للمركبات القادمة من الاتجاه المقابل", "الانعطاف مباشرة بغض النظر عن المركبات الأخرى", "التوقف بمنتصف التقاطع لحين توفر فرصة"], correct:0},
+        {q:"عند رؤية سيارة إسعاف بإشارتها الصوتية، الأصح:", opts:["إفساح الطريق لها بأمان وبأسرع وقت ممكن", "الاستمرار بنفس المسار والسرعة", "تجاهلها إذا كان السائق مستعجلًا"], correct:0},
+        {q:"عند التقاء طريقين رئيسي وفرعي، الأولوية غالبًا:", opts:["للطريق الرئيسي ما لم تشر شاخصة لغير ذلك", "للطريق الفرعي دائمًا", "لأسرع مركبة تصل"], correct:0},
+        {q:"في التقاطع المضاء بإشارة ضوئية خضراء، وجود الضوء الأخضر:", opts:["لا يعني حق المرور المطلق إن لم يكن التقاطع خاليًا", "يعني حق مرور مطلق مهما كانت الظروف", "يلغي أفضلية المشاة دائمًا"], correct:0},
+        {q:"عند الانعطاف من طريق ذي مسربين، الأصح:", opts:["البقاء ضمن المسرب المناسب للاتجاه المطلوب", "التنقل بين المسربين أثناء الانعطاف", "اختيار أي مسرب بشكل عشوائي"], correct:0},
+        {q:"عند وجود شرطي مرور يوجه الحركة، توجيهاته:", opts:["تعلو على الإشارات الضوئية والشواخص", "أقل أهمية من الإشارة الضوئية", "تُتبع فقط إذا كانت متوافقة مع الإشارة"], correct:0},
+        {q:"عند اقتراب مركبتين من تقاطع بنفس اللحظة من اتجاهين متعامدين دون شواخص، الأولوية:", opts:["للمركبة القادمة من اليمين", "للمركبة القادمة من اليسار", "للمركبة الأكبر حجمًا"], correct:0},
+      {q:"قبل تغيير المسار، الخطوات الصحيحة:", opts:["تشغيل الإشارة، فحص المرايا والنقطة العمياء، ثم التغيير بثبات", "تغيير المسار مباشرة دون إشارة", "التزمير فقط ثم التغيير"], correct:0},
+        {q:"النقطة العمياء تعني:", opts:["منطقة لا تُرى بالمرايا وتحتاج التفاتة مباشرة", "خط أرضي غير واضح المعالم", "إشارة مرورية معطلة"], correct:0},
+        {q:"الخط الأبيض المتقطع في منتصف الطريق يعني عادة:", opts:["السماح بالتجاوز إذا كان الطريق آمنًا وخاليًا", "منع التجاوز نهائيًا", "منع القيادة فوق هذا الخط"], correct:0},
+        {q:"الخط الأبيض المتصل في منتصف الطريق يعني عادة:", opts:["منع التجاوز من هذا الجانب", "السماح بالتجاوز في جميع الأحوال", "أنه خط توقف إلزامي"], correct:0},
+        {q:"عند التجاوز، يجب التأكد من:", opts:["خلو المسار المقابل وكفاية المسافة لإتمام التجاوز بأمان", "وجود مسافة قصيرة فقط تكفي لبدء التجاوز", "عدم النظر للمرايا أثناء التجاوز"], correct:0},
+        {q:"تجاوز مركبة عند اقتراب منعطف أو قمة تلة يعتبر:", opts:["خطيرًا لعدم وضوح الرؤية للطريق المقابل", "آمنًا دائمًا إن كانت السرعة منخفضة", "مسموحًا دون قيود"], correct:0},
+        {q:"عند رؤية شاخصة (ممنوع التجاوز)، الواجب:", opts:["الامتناع عن التجاوز حتى انتهاء منطقة المنع", "التجاوز بحذر شديد فقط", "التجاوز إذا كانت السيارة سريعة بما يكفي"], correct:0, sign:"noOvertake"},
+        {q:"عند إتمام التجاوز، الأصح العودة إلى المسار الأصلي:", opts:["بعد التأكد من وجود مسافة كافية أمام المركبة التي تم تجاوزها", "فورًا دون التحقق من المسافة", "بعد فترة طويلة من إتمام التجاوز"], correct:0},
+        {q:"تجاوز مركبة تشير إلى نيتها الانعطاف يسارًا يعتبر:", opts:["خطيرًا ويجب الانتظار حتى إتمام انعطافها", "آمنًا من الجهة اليسرى", "آمنًا من الجهة اليمنى فقط"], correct:1},
+        {q:"استخدام إشارة الانعطاف (الغماز) قبل تغيير المسار بمسافة كافية يهدف إلى:", opts:["تنبيه السائقين الآخرين لتفادي الحوادث", "لا فائدة منه في الطرق الخالية", "إلزامي بالليل فقط"], correct:0},
+      {q:"عند هطول المطر، الأصح:", opts:["تخفيف السرعة وزيادة مسافة الأمان", "زيادة السرعة لإنهاء الرحلة بسرعة", "القيادة بنفس الأسلوب المعتاد"], correct:0},
+        {q:"استخدام الأضواء العالية (الفار) يكون مناسبًا:", opts:["بالطرق المظلمة الخالية مع خفضها عند وجود مركبات مقابلة", "دائمًا حتى مع وجود سيارات مقابلة", "ممنوع استخدامها نهائيًا في الليل"], correct:0},
+        {q:"في حالة الضباب الكثيف، الأصح:", opts:["تخفيف السرعة واستخدام الأضواء المناسبة للضباب", "إطفاء جميع الأضواء لتحسين الرؤية", "زيادة السرعة للخروج من منطقة الضباب بسرعة"], correct:0},
+        {q:"الرياح الجانبية القوية تؤثر بشكل أكبر على:", opts:["المركبات المرتفعة أو ذات الأسطح الكبيرة", "المركبات المنخفضة فقط", "لا تؤثر على أي نوع من المركبات"], correct:0},
+        {q:"عند القيادة في طريق مغبر يقلل الرؤية، الأصح:", opts:["تخفيف السرعة وتشغيل الأضواء المناسبة", "التوقف فورًا في منتصف الطريق", "زيادة السرعة لتجاوز المنطقة"], correct:0},
+        {q:"انعكاس أشعة الشمس المباشرة على الزجاج الأمامي يستدعي:", opts:["استخدام واقي الشمس وتخفيف السرعة عند الحاجة", "النظر مباشرة نحو الشمس دون احتياط", "إغلاق العينين للحظات"], correct:0},
+        {q:"في الطرق الجبلية أثناء الشتاء، يُنصح بـ:", opts:["تجهيز المركبة بمعدات مناسبة والقيادة بحذر إضافي", "القيادة بنفس سرعة الطرق العادية", "تجاهل حالة الطريق"], correct:0},
+        {q:"عند القيادة ليلًا في طريق غير مضاء، الأصح:", opts:["تخفيف السرعة بما يتناسب مع مدى رؤية الأضواء", "القيادة بنفس سرعة النهار", "إطفاء الأضواء لتوفير البطارية"], correct:0},
+        {q:"تراكم المياه على سطح الطريق قد يسبب ظاهرة الانزلاق المائي (Aquaplaning)، والأصح لتفاديها:", opts:["تخفيف السرعة وتجنب الفرملة المفاجئة", "زيادة السرعة لعبور المياه بسرعة", "الفرملة المفاجئة عند دخول المياه"], correct:0},
+        {q:"الزجاج الأمامي المغطى بالضباب الداخلي يستوجب:", opts:["تشغيل التكييف أو المدفأة لإزالته قبل المتابعة", "الاستمرار بالقيادة رغم ضعف الرؤية", "فتح النوافذ فقط دون أي إجراء آخر"], correct:0},
+        ],
+      }
+    ],
+  },
+  {
+    id: "public",
+    num: "عمومي",
+    name: "عمومي",
+    meta: "نقل عام / أجرة / حافلات · 100 سؤال",
+    parts: [
+      {
+        id: "part1",
+        name: "الجزء الأول",
+        meta: "خدمة الركاب والصعود والنزول",
+        questions: [
+      {q:"سائق النقل العمومي، أهم شيء قبل تحريك المركبة بالركاب:", opts:["التأكد من أن جميع الركاب جالسون بأمان", "الانطلاق فورًا لتوفير الوقت", "فتح الأبواب أثناء السير"], correct:0},
+        {q:"استخدام الهاتف أثناء قيادة مركبة نقل عام يعتبر:", opts:["مخالفة تهدد سلامة الركاب", "مسموحًا لأنه يعتبر عملًا", "مسموحًا بالسرعات المنخفضة فقط"], correct:0},
+        {q:"عند امتلاء المركبة عن الحمولة المسموحة من الركاب، الأصح:", opts:["الالتزام بعدد الركاب المسموح به قانونيًا", "نقل الجميع لزيادة الدخل", "نقل نصف الزيادة فقط"], correct:0},
+        {q:"سائق النقل العام مسؤول عن التأكد من:", opts:["سلامة الركاب طوال الرحلة", "سرعة الوصول فقط بغض النظر عن السلامة", "لا مسؤولية عليه تجاه الركاب"], correct:0},
+        {q:"عند وجود طفل بدون مرافق بالمركبة العامة، الأصح:", opts:["نقله بشكل طبيعي مع مراعاة سلامته", "رفض نقله دائمًا", "تركه بمنتصف الطريق"], correct:0},
+        {q:"التدخين داخل مركبة النقل العام أثناء وجود ركاب:", opts:["غير مسموح لضمان راحة وسلامة الركاب", "مسموح إذا كانت النافذة مفتوحة", "مسموح بالرحلات الطويلة فقط"], correct:0},
+        {q:"سائق النقل العام الذي يقود مركبته بتهور:", opts:["يعرض حياة الركاب وسمعته المهنية للخطر", "لا يوجد أي تأثير على مسؤوليته", "يعتبر ذلك جزءًا من مهارته"], correct:0},
+        {q:"عند اشتكاء راكب من سرعة السائق الزائدة، الأصح:", opts:["الانتباه لسلامة الركاب وتعديل السرعة إذا لزم", "تجاهل الملاحظة والاستمرار", "زيادة السرعة أكثر"], correct:0},
+        {q:"من واجبات سائق النقل العام تجاه الركاب ذوي الاحتياجات الخاصة:", opts:["تقديم المساعدة اللازمة لصعودهم ونزولهم بأمان", "تجاهلهم", "رفض نقلهم"], correct:0},
+        {q:"مسؤولية سائق النقل العام عن أمتعة الركاب تشمل:", opts:["تثبيتها بشكل آمن لتفادي انزلاقها أثناء السير", "تحميلها بشكل عشوائي", "رفض حمل أي أمتعة"], correct:0},
+      {q:"عند التوقف لتحميل أو تنزيل ركاب، الأصح:", opts:["التوقف بمكان آمن وواضح للسيارات الأخرى", "التوقف بأي مكان حتى لو بمنتصف الطريق", "عدم التوقف نهائيًا"], correct:0},
+        {q:"عند نزول الركاب من الحافلة، الأصح بخصوص الأبواب:", opts:["فتحها فقط بعد التوقف الكامل والتأكد من الأمان", "فتحها أثناء الحركة البطيئة", "تركها مفتوحة طوال الرحلة"], correct:0},
+        {q:"وجود لوحة (موقف حافلات) على جانب الطريق يعني:", opts:["مكان مخصص لتوقف الحافلات لتحميل وتنزيل الركاب", "ممنوع المرور من هذا المكان", "مكان لركن السيارات الخاصة"], correct:0},
+        {q:"توقف الحافلة خارج الموقف المخصص لها لتنزيل الركاب:", opts:["مخالفة إلا في حالات الضرورة القصوى وبأمان", "مسموح دائمًا لتوفير الوقت", "إلزامي في كل رحلة"], correct:0},
+        {q:"عند صعود راكب مسن أو من ذوي الاحتياجات الخاصة، الأصح:", opts:["الانتظار حتى يستقر بأمان قبل الانطلاق", "الانطلاق فور دخوله دون انتظار", "مطالبته بالإسراع"], correct:0},
+        {q:"فتح أبواب المركبة العامة باتجاه حركة السير المضادة يعتبر:", opts:["خطيرًا ويجب تجنبه قدر الإمكان", "آمنًا تمامًا في كل الحالات", "لا علاقة له بالسلامة"], correct:0},
+        {q:"عند نزول ركاب على جانب الطريق المزدحم، السائق يجب أن:", opts:["يتأكد من خلو المسار من مركبات قادمة قبل فتح الأبواب", "يفتح الأبواب مباشرة دون تحقق", "يطلب من الركاب النزول أثناء الحركة"], correct:0},
+        {q:"عدد المرات التي يتوقف فيها السائق خارج نقاط التوقف الرسمية يجب أن يكون:", opts:["أقل ما يمكن، والالتزام بالمواقف المحددة", "بلا حدود حسب رغبة الركاب", "مرة واحدة فقط في كل رحلة"], correct:0},
+        {q:"عند اكتظاظ الموقف بالركاب المنتظرين، الأصح:", opts:["الالتزام بالسعة المسموحة وعدم تحميل زيادة", "تحميل الجميع مهما زاد العدد", "تجاوز الموقف دون توقف"], correct:0},
+        {q:"مساعدة الركاب في وضع الأمتعة الثقيلة عند الصعود تعتبر:", opts:["سلوكًا مهنيًا جيدًا يحسّن السلامة والخدمة", "غير ضرورية إطلاقًا", "مسؤولية الركاب فقط دون أي دور للسائق"], correct:0},
+      {q:"عند نقل ذوي الاحتياجات الخاصة، من واجبات السائق:", opts:["تقديم المساعدة المناسبة عند الصعود والنزول", "معاملتهم كباقي الركاب دون أي اعتبار إضافي", "رفض نقلهم إن استلزم ذلك وقتًا إضافيًا"], correct:0},
+        {q:"وجود طفل يستقل الحافلة بمفرده يستدعي من السائق:", opts:["الانتباه الإضافي لسلامته أثناء الرحلة", "عدم إعارته أي اهتمام", "رفض ركوبه دون سبب واضح"], correct:0},
+        {q:"عند طلب راكب من ذوي الإعاقة الحركية المساعدة في الصعود، السائق:", opts:["يقدم المساعدة الممكنة أو ينتظر حتى يستقر بأمان", "يطلب منه الإسراع دون مساعدة", "يرفض التوقف لفترة إضافية"], correct:0},
+        {q:"مقاعد مخصصة لكبار السن وذوي الاحتياجات الخاصة داخل الحافلة يجب:", opts:["احترام تخصيصها وتوعية الركاب بذلك عند الحاجة", "استخدامها من قبل أي راكب دون أولوية", "إزالتها لزيادة سعة الركاب"], correct:0},
+        {q:"عند وجود امرأة حامل بين الركاب الواقفين، السلوك المهني المناسب:", opts:["تشجيع إخلاء مقعد لها إن أمكن والانتباه لسلامتها", "عدم الاهتمام بالأمر إطلاقًا", "مطالبتها بالوقوف دون أي مراعاة"], correct:0},
+        {q:"نقل طفل رضيع مع أحد الوالدين في مركبة النقل العام يستوجب من السائق:", opts:["الانطلاق بسلاسة وتجنب الفرملة المفاجئة قدر الإمكان", "القيادة بنفس الأسلوب المعتاد دون أي مراعاة", "رفض ركوبهما"], correct:0},
+        {q:"عند وجود راكب كفيف يحمل عصا بيضاء عند نقطة التوقف، السائق:", opts:["يتوقف بمكان مناسب ويساعده على تحديد باب الصعود", "يتجاوز الموقف إن لم يشر الراكب بيده", "لا يلتزم بأي إجراء إضافي"], correct:0},
+        {q:"الالتزام بمساعدة الركاب كبار السن في النزول من الحافلة يعكس:", opts:["مسؤولية مهنية تجاه سلامة الركاب", "تصرفًا غير مطلوب من السائق", "إجراءً اختياريًا بلا أهمية"], correct:0},
+        {q:"عند وجود كرسي متحرك بين الركاب، مكان تثبيته المناسب داخل المركبة:", opts:["المكان المخصص له مع تثبيته بشكل آمن", "أي مكان فارغ دون تثبيت", "عند باب الصعود مباشرة دون تثبيت"], correct:0},
+        {q:"تجاهل حاجة راكب من ذوي الاحتياجات الخاصة للمساعدة يعتبر:", opts:["مخالفة لواجبات السائق المهنية", "أمرًا مقبولًا في ساعات الذروة", "لا علاقة له بمسؤولية السائق"], correct:0},
+        ],
+      },
+      {
+        id: "part2",
+        name: "الجزء الثاني",
+        meta: "سلامة المركبة والمسافات الآمنة والطوارئ",
+        questions: [
+      {q:"المطلوب بخصوص فحص المركبة العامة بشكل دوري:", opts:["فحص دوري للتأكد من سلامة الفرامل والإطارات والأنوار", "غير ضروري إذا كانت المركبة جديدة", "الفحص فقط عند حدوث عطل"], correct:0},
+        {q:"فحص ضغط إطارات مركبة النقل العام مهم بشكل خاص بسبب:", opts:["الحمل الكبير من الركاب الذي يزيد الضغط على الإطارات", "عدم وجود أي تأثير للحمولة على الإطارات", "أن الإطارات لا تتأثر بعدد الركاب"], correct:0},
+        {q:"وجود عطل في نظام الفرامل بمركبة نقل عام يستوجب:", opts:["عدم تشغيل المركبة حتى إصلاح العطل", "الاستمرار بالعمل بحذر إضافي", "تجاهل العطل إذا كان بسيطًا"], correct:0},
+        {q:"توفر طفاية حريق وصندوق إسعافات أولية داخل مركبة النقل العام:", opts:["إجراء سلامة مهم يجب توفره والتأكد من صلاحيته", "غير ضروري في الرحلات القصيرة", "مطلوب فقط في الحافلات السياحية"], correct:0},
+        {q:"فحص أبواب الحافلة وآلية إغلاقها بشكل دوري يهدف إلى:", opts:["ضمان سلامة الركاب أثناء الصعود والنزول والسير", "لا فائدة عملية منه", "تحسين المظهر الخارجي فقط"], correct:0},
+        {q:"وجود مخارج طوارئ صالحة للعمل في الحافلة:", opts:["ضروري لسلامة الركاب في الحالات الطارئة", "غير مهم إذا كانت الرحلة قصيرة", "يخص الحافلات السياحية فقط"], correct:0},
+        {q:"فحص مستوى زيت المحرك والسوائل بشكل دوري في مركبات النقل العام:", opts:["يقلل من احتمال الأعطال المفاجئة أثناء الخدمة", "لا علاقة له بسلامة الرحلة", "إجراء اختياري بالكامل"], correct:0},
+        {q:"تسجيل أعطال المركبة وإبلاغ الجهة المسؤولة يعتبر من واجبات السائق:", opts:["نعم، لضمان معالجتها قبل تفاقمها", "لا، فهذا ليس من مسؤولية السائق", "فقط إذا كان العطل خطيرًا جدًا"], correct:0},
+        {q:"استخدام مركبة نقل عام منتهية الفحص الفني:", opts:["مخالفة تعرض سلامة الركاب للخطر", "مقبول ما دامت المركبة تعمل بشكل ظاهري جيد", "لا علاقة له بسلامة الركاب"], correct:0},
+        {q:"فحص أضواء الفرامل والإشارات قبل بدء الدوام اليومي:", opts:["إجراء أساسي لسلامة السائق والركاب ومستخدمي الطريق", "غير ضروري إذا كانت المركبة جديدة نسبيًا", "يكفي إجراؤه أسبوعيًا فقط"], correct:0},
+      {q:"مسافة الوقوف للمركبات الكبيرة كالحافلات مقارنة بالمركبات الصغيرة تكون عادة:", opts:["أطول بسبب زيادة الوزن والحجم", "أقصر بسبب قوة الفرامل", "متساوية تمامًا في جميع الأحوال"], correct:0},
+        {q:"الحد الأقصى لسرعة الحافلات في المناطق التي تقع عليها مدارس يكون عادة:", opts:["أقل من السرعة المسموحة في المناطق العادية", "أعلى من السرعة المسموحة في المناطق العادية", "لا يوجد أي فرق"], correct:0},
+        {q:"زيادة مسافة الأمان خلف مركبة النقل العام مهمة بشكل خاص عند:", opts:["الأحوال الجوية السيئة والطرق المزدحمة", "الطقس الصافي فقط", "عدم وجود أي أهمية إضافية"], correct:0},
+        {q:"سائق الحافلة الذي يزيد السرعة لتعويض التأخير عن الجدول الزمني:", opts:["يعرض سلامة الركاب للخطر", "يتصرف بشكل مهني مقبول", "لا يشكل أي خطر"], correct:0},
+        {q:"طول مركبة النقل العام يجعل نصف قطر الانعطاف:", opts:["أكبر مما يتطلب حذرًا إضافيًا عند المنعطفات الضيقة", "أصغر من المركبات الخاصة", "غير ذي تأثير على الانعطاف"], correct:0},
+        {q:"الوزن الكبير لمركبة النقل العام يجعل مسافة الفرملة عند نفس السرعة:", opts:["أطول مقارنة بالمركبات الأخف وزنًا", "أقصر مقارنة بالمركبات الأخف وزنًا", "غير متأثرة بالوزن"], correct:0},
+        {q:"القيادة الدفاعية بمركبة النقل العام تعني:", opts:["توقع تصرفات السائقين الآخرين والاحتياط لها", "القيادة بأقصى سرعة ممكنة لتوفير الوقت", "تجاهل سلوك المركبات المحيطة"], correct:0},
+        {q:"عند الاقتراب من إشارة صفراء ومركبة النقل العام محملة بالكامل، الأصح:", opts:["التمهل والاستعداد للتوقف إن أمكن بأمان", "التسريع لعبور التقاطع قبل الاحمرار", "تجاهل الإشارة الصفراء"], correct:0},
+        {q:"زيادة عدد الركاب الواقفين تؤثر على ثبات المركبة أثناء الانعطاف بأن:", opts:["تجعلها أقل استقرارًا وتستوجب قيادة أكثر سلاسة", "لا تؤثر على ثبات المركبة إطلاقًا", "تزيد من ثبات المركبة"], correct:0},
+        {q:"الحفاظ على سرعة ثابتة ومعتدلة في مركبات النقل العام يساعد على:", opts:["راحة الركاب وتقليل خطر الحوادث", "زيادة استهلاك الوقود فقط دون فائدة أخرى", "لا فائدة منه"], correct:0},
+      {q:"عند وقوع حادث بسيط أثناء نقل ركاب، واجب السائق:", opts:["التأكد من سلامة الركاب وإجراء اللازم حسب الأصول", "مغادرة الموقع فورًا", "تجاهل الموضوع ومتابعة الرحلة"], correct:0},
+        {q:"عند اندلاع حريق مفاجئ داخل المركبة، الأولوية القصوى:", opts:["إخلاء الركاب بأمان وسرعة عبر المخارج المتاحة", "محاولة إطفاء الحريق أولًا قبل أي إجراء آخر", "الاستمرار بالقيادة حتى الوصول للوجهة"], correct:0},
+        {q:"عند تعطل الفرامل أثناء السير بمركبة نقل عام، الأصح:", opts:["استخدام فرامل المحرك تدريجيًا والتوجه لمكان آمن مع تنبيه الركاب", "الضغط المفاجئ المتكرر على دواسة الفرامل فقط", "زيادة السرعة للوصول بسرعة إلى أقرب محطة"], correct:0},
+        {q:"عند مرض مفاجئ لأحد الركاب أثناء الرحلة، الأصح:", opts:["التوقف بأمان وطلب المساعدة الطبية اللازمة", "الاستمرار بالرحلة حتى نهاية الخط المحدد", "تجاهل الحالة إذا لم تبدُ خطيرة"], correct:0},
+        {q:"عند انفجار إطار أثناء السير بمركبة نقل عام، الأصح:", opts:["الإمساك بالمقود بثبات والتباطؤ التدريجي دون فرملة مفاجئة", "الفرملة المفاجئة القوية فورًا", "زيادة السرعة لتفادي فقدان التوازن"], correct:0},
+        {q:"عند حدوث اشتباه بخطر أمني داخل المركبة، السائق يجب أن:", opts:["يحافظ على هدوئه ويبلغ الجهات المختصة بأسرع وسيلة آمنة", "يتجاهل الأمر تمامًا", "يتوقف عن القيادة فورًا في منتصف الطريق المزدحم"], correct:0},
+        {q:"عند تعطل المركبة في طريق سريع مزدحم، الأصح:", opts:["نقلها لأقرب مكان آمن وتشغيل إشارات الخطر وإخلاء الركاب بأمان", "ترك الركاب داخل المركبة في المسار السريع", "تجاهل الأمر ومحاولة إصلاحها في مكانها"], correct:0},
+        {q:"توفر خطة إخلاء واضحة لسائقي الحافلات في حالات الطوارئ:", opts:["يسرّع الاستجابة الآمنة ويقلل الذعر بين الركاب", "أمر غير مفيد عمليًا", "مسؤولية الركاب فقط"], correct:0},
+        {q:"عند نشوب خلاف عنيف بين ركاب يهدد السلامة العامة، الأصح:", opts:["التوقف بمكان آمن وطلب المساعدة إن لزم", "الاستمرار بالقيادة بسرعة أعلى", "تجاهل الموقف بالكامل"], correct:0},
+        {q:"إبلاغ الجهات المختصة فور وقوع أي حادث يشمل ركاب النقل العام:", opts:["واجب أساسي على السائق", "إجراء اختياري", "مسؤولية الركاب فقط"], correct:0},
+      {q:"رخصة قيادة النقل العام تختلف عن رخصة القيادة الخصوصية بأنها:", opts:["تتطلب مؤهلات وشروطًا إضافية بحكم نقل الركاب", "لا يوجد أي فرق بينهما", "أسهل في الحصول عليها من الرخصة الخصوصية"], correct:0},
+        {q:"انتهاء صلاحية رخصة السير لمركبة النقل العام يستوجب:", opts:["تجديدها قبل الاستمرار في تشغيل المركبة", "الاستمرار بالتشغيل دون تجديد إذا كانت المركبة بحالة جيدة", "لا علاقة لصلاحية الرخصة بالتشغيل"], correct:0},
+        {q:"وجود تأمين ساري المفعول على مركبة النقل العام:", opts:["ضروري لحماية الركاب وأطراف الحادث المحتمل", "غير ضروري لأن الشركة مسؤولة دائمًا", "يخص المركبات الخاصة فقط"], correct:0},
+        {q:"مخالفة تحميل ركاب أكثر من السعة المرخصة تعرض السائق لـ:", opts:["مساءلة قانونية وتعريض سلامة الركاب للخطر", "لا عواقب تذكر", "مكافأة لزيادة عدد الركاب"], correct:0},
+        {q:"سجل الصيانة الدوري لمركبة النقل العام يساعد على:", opts:["توثيق سلامة المركبة والكشف المبكر عن الأعطال", "لا فائدة عملية منه", "زيادة تكلفة التشغيل دون مقابل"], correct:0},
+        {q:"الالتزام بساعات العمل المحددة قانونيًا للسائقين المهنيين يهدف إلى:", opts:["الحد من التعب وزيادة السلامة على الطريق", "تقليل دخل السائق فقط", "لا علاقة له بالسلامة"], correct:0},
+        {q:"وجود شكاوى متكررة موثقة ضد سائق نقل عام:", opts:["قد تستوجب مراجعة سلوكه المهني من الجهة المسؤولة", "لا تستدعي أي إجراء", "تعتبر أمرًا طبيعيًا لا يستحق المتابعة"], correct:0},
+        {q:"حمل بطاقة هوية السائق أثناء العمل في مركبات النقل العام:", opts:["مطلوب عادة للتحقق من هوية السائق عند الحاجة", "غير مطلوب إطلاقًا", "يخص سائقي الحافلات السياحية فقط"], correct:0},
+        {q:"الإبلاغ عن أي تعديل غير مرخص على مركبة النقل العام:", opts:["واجب لضمان مطابقتها لمعايير السلامة", "أمر لا يهم الجهة المشغّلة", "مسؤولية الركاب لا السائق"], correct:0},
+        {q:"احترام لوائح النقل العام المحلية (المسارات، المواقيت، الأجور):", opts:["جزء أساسي من الالتزام المهني للسائق", "أمر اختياري حسب رغبة السائق", "لا علاقة له بجودة الخدمة"], correct:0}
+        ],
+      },
+      {
+        id: "part3",
+        name: "الجزء الثالث",
+        meta: "القيادة المهنية وسلوك الطريق",
+        questions: [
+      {q:"عند القيادة بمركبة نقل عام بطريق مزدحم، الأصح:", opts:["الحفاظ على مسافة أمان أكبر بسبب حجم المركبة ووزنها", "القيادة بنفس أسلوب السيارة الخاصة تمامًا", "التجاوز باستمرار لتوفير الوقت"], correct:0},
+        {q:"الالتزام بمسار (لين) مخصص للحافلات يهدف إلى:", opts:["تنظيم الحركة وتسريع خدمة النقل العام", "لا فائدة منه", "إبطاء حركة الحافلات فقط"], correct:0},
+        {q:"انحراف السائق عن المسار المخصص للحافلات دون سبب:", opts:["مخالفة يجب تجنبها", "مسموح في أي وقت", "إلزامي لتفادي الازدحام"], correct:0},
+        {q:"عند وجود مسار مخصص فقط للنقل العام، دخول المركبات الخاصة إليه:", opts:["ممنوع عادة إلا في حالات استثنائية محددة", "مسموح دائمًا", "إلزامي عند الازدحام"], correct:0},
+        {q:"سائق سيارة الأجرة عند طلب راكب الذهاب لوجهة معينة، عليه:", opts:["اتباع أقصر وأنسب طريق آمن للوجهة", "اختيار أطول طريق لزيادة الأجرة", "رفض الوجهات القريبة"], correct:1},
+        {q:"عند التقاط راكب على الطريق السريع، الأصح:", opts:["التوقف بمكان آمن مخصص إن وجد وتجنب الوقوف العشوائي", "التوقف في أي مسار مهما كانت السرعة المحيطة", "عدم الاهتمام بسلامة التوقف"], correct:0},
+        {q:"توقف سيارة الأجرة بشكل متكرر لالتقاط ركاب في مكان يعيق الحركة:", opts:["يعتبر مخالفة تؤثر على السلامة العامة", "سلوك مقبول دائمًا", "غير ذي صلة بقانون السير"], correct:0},
+        {q:"عند القيادة قرب محطات الحافلات المزدحمة، الأصح:", opts:["تخفيف السرعة وزيادة الانتباه للمشاة والركاب", "الحفاظ على السرعة المعتادة", "زيادة السرعة لتجاوز المنطقة"], correct:0},
+        {q:"الحافلة المتوقفة في موقفها الرسمي وأضواء الخطر مضاءة، على المركبات الأخرى:", opts:["التمهل ومنح الأولوية عند إعادة انطلاقها إن أمكن", "تجاوزها بسرعة دون اعتبار", "التزمير المستمر لحثها على التحرك"], correct:0},
+        {q:"عند نهاية الخط المحدد للمسار، على السائق:", opts:["الالتزام بالمسار المرخص وعدم تجاوزه عشوائيًا", "اختيار أي طريق آخر حسب رغبته", "التوقف نهائيًا دون إبلاغ الركاب"], correct:0},
+      {q:"سائق سيارة الأجرة ملزم بتشغيل العداد (إن وجد نظام تسعير):", opts:["وفق الأنظمة المعتمدة دون التلاعب به", "حسب رغبته الشخصية فقط", "لا يوجد أي التزام بذلك"], correct:0},
+        {q:"رفض سائق الأجرة نقل راكب لمسافة قصيرة دون سبب مبرر:", opts:["مخالفة لواجبات الخدمة العامة", "حق مكتسب للسائق دون قيود", "أمر لا علاقة له بالتنظيم"], correct:0},
+        {q:"عند نقل عدة ركاب غرباء عن بعضهم في سيارة أجرة مشتركة، الأصح:", opts:["الالتزام بعدد المقاعد المخصصة قانونيًا", "زيادة العدد لتحقيق دخل أكبر", "عدم وجود أي حد لعدد الركاب"], correct:0},
+        {q:"توقف سيارة الأجرة لالتقاط راكب في مكان يعيق حركة السير:", opts:["مخالفة يجب تجنبها", "سلوك مقبول لتوفير الوقت", "إلزامي حسب طلب الراكب"], correct:0},
+        {q:"التزام سائق الأجرة بأقصر طريق آمن ما لم يطلب الراكب خلاف ذلك:", opts:["واجب مهني تجاه الراكب", "غير ملزم به السائق إطلاقًا", "يخالف مصلحة السائق فقط"], correct:0},
+        {q:"سائق الأجرة الذي يستخدم الهاتف أثناء البحث عن عنوان الراكب دون توقف:", opts:["يعرض سلامة الجميع للخطر", "يتصرف بمهارة مقبولة", "لا يشكل أي خطورة"], correct:0},
+        {q:"عند نقل راكب يطلب التدخين داخل سيارة الأجرة، السائق:", opts:["يلتزم بالأنظمة المعمول بها بخصوص التدخين", "يوافق دائمًا إرضاءً للراكب", "لا علاقة له بهذا الموضوع"], correct:0},
+        {q:"نظافة المركبة العامة وسلامة مقاعدها تعتبر:", opts:["جزءًا من مسؤولية السائق تجاه الركاب", "أمرًا غير ذي أهمية", "مسؤولية الركاب وحدهم"], correct:0},
+        {q:"عند الاختلاف مع الراكب حول الأجرة، الأصح:", opts:["الحوار الهادئ والرجوع للتسعيرة المعتمدة", "رفع الصوت والجدال المستمر", "إنزال الراكب في منتصف الطريق"], correct:0},
+        {q:"سائق الأجرة الذي يتجاهل إشارات المرور لتوفير الوقت للراكب:", opts:["يخالف القانون ويعرض السلامة للخطر", "يقدم خدمة أفضل للراكب", "لا يترتب على ذلك أي مخاطر"], correct:0},
+      {q:"التعامل بأدب واحترام مع الركاب يعتبر:", opts:["جزءًا أساسيًا من السلوك المهني للسائق", "أمرًا غير مرتبط بالمهنة", "اختياريًا بالكامل"], correct:0},
+        {q:"سائق النقل العام الذي يتجادل بصوت مرتفع مع أحد الركاب أثناء القيادة:", opts:["يعرض التركيز والسلامة للخطر", "يتصرف بشكل طبيعي ومقبول", "لا يؤثر ذلك على القيادة"], correct:0},
+        {q:"الالتزام بالزي الرسمي أو المظهر اللائق (إن وجد) يعكس:", opts:["احترافية السائق وسمعة الجهة التي يعمل بها", "أمرًا شكليًا لا قيمة له", "لا علاقة له بجودة الخدمة"], correct:0},
+        {q:"استقبال ملاحظات الركاب حول جودة الخدمة يجب أن يُنظر إليه:", opts:["كفرصة لتحسين الأداء", "كإهانة يجب تجاهلها", "كأمر لا علاقة له بالسائق"], correct:0},
+        {q:"سائق النقل العام الذي يصل متأخرًا بشكل متكرر دون سبب:", opts:["يؤثر سلبًا على ثقة الركاب بالخدمة", "لا يترتب على ذلك أي أثر", "يعتبر أمرًا طبيعيًا ومقبولًا دائمًا"], correct:0},
+        {q:"الحفاظ على هدوء الأعصاب أثناء ساعات الذروة والازدحام:", opts:["يساعد على اتخاذ قرارات قيادة أكثر أمانًا", "لا علاقة له بجودة القيادة", "يزيد من التوتر بدون فائدة"], correct:0},
+        {q:"عند وقوع خلاف بين ركاب داخل المركبة، دور السائق:", opts:["الحفاظ على تركيزه بالقيادة والتدخل بهدوء إذا لزم دون تعريض السلامة للخطر", "التوقف عن القيادة والانخراط الكامل في الخلاف", "تجاهل الأمر كليًا حتى لو أثر على السلامة"], correct:0},
+        {q:"الالتزام بمواعيد الرحلات المعلنة يعتبر جزءًا من:", opts:["الموثوقية المهنية تجاه الركاب", "أمر غير ملزم للسائق", "مسؤولية شركة النقل فقط دون السائق"], correct:0},
+        {q:"قيادة مركبة النقل العام تحت تأثير الغضب الشديد:", opts:["تزيد من احتمال اتخاذ قرارات قيادة متهورة", "لا تؤثر على أسلوب القيادة", "تحسن من درجة التركيز"], correct:0},
+        {q:"تقديم معلومات صحيحة وواضحة للركاب حول المسار والمواقف:", opts:["جزء من مسؤولية السائق المهنية", "أمر لا يعني السائق", "مسؤولية الركاب أن يعرفوا بأنفسهم"], correct:0},
+        ],
+      }
+    ],
+  },
+  {
+    id: "cat7",
+    num: "٧",
+    name: "الفئة السابعة",
+    meta: "آلات ومعدات ثقيلة · 100 سؤال",
+    parts: [
+      {
+        id: "part1",
+        name: "الجزء الأول",
+        meta: "السلامة الشخصية وتشغيل الآلية",
+        questions: [
+      {q:"قبل تشغيل أي آلية ثقيلة، الإجراء الأول الصحيح:", opts:["فحص المركبة بصريًا والتأكد من سلامة الأنظمة الأساسية", "التشغيل المباشر دون أي فحص", "الانطلاق فورًا لتوفير الوقت"], correct:0},
+        {q:"ارتداء معدات الحماية الشخصية (خوذة، سترة عاكسة، حذاء أمان) عند تشغيل آلية ثقيلة:", opts:["إجراء سلامة أساسي وليس اختياريًا", "غير ضروري إذا كان الموقع هادئًا", "يخص العمال فقط دون المشغل"], correct:0},
+        {q:"قيادة آلية ثقيلة بدون رخصة الفئة المناسبة لها:", opts:["مخالفة قانونية وخطر على السلامة", "مسموح إذا كان المشغل ذا خبرة عملية", "لا فرق طالما المشغل يجيد القيادة"], correct:0},
+        {q:"عند اكتشاف تسرب زيت أو وقود من الآلية، الأصح:", opts:["إيقاف التشغيل ومعالجة السبب قبل المتابعة", "الاستمرار بالعمل حتى انتهاء المهمة", "تجاهل الأمر إذا كان التسرب بسيطًا"], correct:0},
+        {q:"التأكد من سلامة أحزمة الأمان داخل مقصورة القيادة يهدف إلى:", opts:["حماية المشغل في حال الانقلاب أو الاصطدام المفاجئ", "لا فائدة عملية منه", "تحسين الراحة فقط"], correct:0},
+        {q:"قبل الصعود إلى مقصورة الآلية الثقيلة، الأصح:", opts:["استخدام الدرج والمقابض المخصصة والتأكد من نظافتها من الزيوت", "القفز مباشرة لتوفير الوقت", "الصعود من أي جهة دون اعتبار"], correct:0},
+        {q:"التأكد من خلو محيط الآلية من العمال قبل بدء التشغيل:", opts:["إجراء سلامة إلزامي قبل أي حركة", "غير ضروري إذا كان الموقع كبيرًا", "مسؤولية العمال فقط"], correct:0},
+        {q:"استخدام إشارات صوتية (بوق) عند بدء التشغيل أو الحركة للخلف:", opts:["ينبه العاملين المحيطين ويقلل من مخاطر الاصطدام", "غير مطلوب في المواقع المغلقة", "يستخدم فقط عند وجود خطر واضح"], correct:0},
+        {q:"عند الشعور بالتعب الشديد أثناء تشغيل آلية ثقيلة، الأصح:", opts:["التوقف بأمان وأخذ قسط من الراحة", "الاستمرار بالعمل حتى انتهاء المناوبة", "زيادة سرعة الإنجاز لإنهاء المهمة بسرعة"], correct:0},
+        {q:"وجود دليل تشغيل خاص بكل نوع آلية والالتزام به يعتبر:", opts:["ضروريًا لتشغيل الآلية بأمان وكفاءة", "أمرًا شكليًا بلا أهمية عملية", "يخص الآليات الجديدة فقط"], correct:0},
+      {q:"الآليات الثقيلة تتميز غالبًا بمناطق عمياء واسعة حول:", opts:["الجوانب والخلف بسبب حجم المركبة وهيكلها", "الأمام المباشر فقط", "لا توجد أي مناطق عمياء في الآليات الحديثة"], correct:0},
+        {q:"عند الرجوع للخلف بآلية ثقيلة، الأصح:", opts:["استخدام المرايا وكاميرا الرجوع إن توفرت والاستعانة بمرشد عند الحاجة", "الاعتماد الكامل على الحدس دون فحص", "الرجوع بسرعة لتقليل مدة المناورة"], correct:0},
+        {q:"وجود مرشد أرضي (Signal person) عند مناورة آلية ثقيلة في موقع مزدحم:", opts:["يساعد على تفادي الاصطدام بالعمال أو العوائق", "غير ضروري إذا كان المشغل ذا خبرة", "يبطئ العمل دون فائدة تذكر"], correct:0},
+        {q:"قبل تحريك الآلية للخلف، التأكد من خلو المنطقة الخلفية:", opts:["إجراء إلزامي حتى لو كانت إشارة التنبيه تعمل", "غير ضروري لأن صفارة الرجوع تكفي وحدها", "مسؤولية العمال المحيطين فقط"], correct:0},
+        {q:"انخفاض الرؤية الخلفية في الشاحنات الثقيلة يستدعي زيادة الاعتماد على:", opts:["المرايا الجانبية وأنظمة المساعدة المتوفرة", "تقدير المسافة بالحدس فقط", "الاعتماد على سائقي المركبات الأخرى للتنبيه"], correct:0},
+        {q:"عند العمل بالقرب من حفارة أو رافعة، على العمال:", opts:["البقاء خارج نطاق دوران الذراع أو المناطق العمياء للمشغل", "الاقتراب بحرية دون قيود", "الاعتماد فقط على انتباه المشغل"], correct:0},
+        {q:"التواصل اللاسلكي أو بالإشارات بين مشغل الآلية والفريق الأرضي:", opts:["يقلل من مخاطر سوء الفهم أثناء المناورات", "غير ضروري إذا كان الموقع صغيرًا", "يخص العمليات الكبيرة فقط"], correct:0},
+        {q:"نظافة المرايا والكاميرات من الغبار والطين بشكل دوري:", opts:["ضرورية للحفاظ على وضوح الرؤية أثناء التشغيل", "غير مؤثرة على سلامة التشغيل", "تخص المركبات الجديدة فقط"], correct:0},
+        {q:"عند تشغيل آلية بالقرب من حفرة أو خندق، الأصح:", opts:["الحفاظ على مسافة آمنة من الحافة لتجنب انهيارها", "الاقتراب قدر الإمكان لتسريع العمل", "لا داعٍ لأي احتياط إضافي"], correct:0},
+        {q:"استخدام أضواء تحذيرية دوارة على الآليات الثقيلة أثناء العمل يهدف إلى:", opts:["زيادة وضوح الآلية لمستخدمي الطريق والعاملين المحيطين", "لا فائدة منها في ضوء النهار", "تخص الآليات القديمة فقط"], correct:0},
+      {q:"العمل لساعات طويلة متواصلة على آلية ثقيلة دون راحة:", opts:["يزيد من التعب ويقلل التركيز ويرفع خطر الحوادث", "يحسن من الأداء مع مرور الوقت", "لا تأثير يذكر على الأداء"], correct:0},
+        {q:"من المؤشرات المبكرة للتعب أثناء تشغيل آلية ثقيلة:", opts:["ضعف التركيز وبطء رد الفعل", "زيادة الانتباه والتركيز", "لا توجد أي مؤشرات واضحة"], correct:0},
+        {q:"استخدام الهاتف المحمول أثناء تشغيل آلية ثقيلة قيد الحركة:", opts:["مصدر خطر يجب تجنبه أثناء التشغيل", "مسموح إذا كانت المكالمة عملية", "لا يشكل أي خطورة إضافية"], correct:0},
+        {q:"تناول الكحول أو بعض الأدوية المؤثرة قبل تشغيل آلية ثقيلة:", opts:["يضعف القدرة على التحكم والتركيز ويجب تجنبه تمامًا", "لا يؤثر على تشغيل الآليات الثقيلة", "مسموح بكميات قليلة فقط"], correct:0},
+        {q:"التواصل الواضح بين المشغل والفريق الأرضي باستخدام إشارات متفق عليها:", opts:["يقلل من سوء الفهم ويزيد من سلامة العمليات", "غير ضروري إذا كان المشغل ذا خبرة طويلة", "يخص المواقع الكبيرة فقط"], correct:0},
+        {q:"الإحاطة الصباحية (Toolbox talk) قبل بدء العمل اليومي بالآليات الثقيلة تهدف إلى:", opts:["تذكير الفريق بمخاطر اليوم وإجراءات السلامة اللازمة", "إجراء إداري شكلي بلا قيمة عملية", "تخص المواقع الحكومية فقط"], correct:0},
+        {q:"الإبلاغ الفوري عن أي حادث أو وشك وقوعه (Near miss) في موقع العمل:", opts:["يساعد على منع تكرار المخاطر المشابهة مستقبلًا", "غير ضروري إذا لم تقع إصابة فعلية", "يعرّض المُبلّغ للمساءلة فقط دون فائدة"], correct:0},
+        {q:"الالتزام بحدود السرعة الداخلية المحددة داخل مواقع العمل:", opts:["يقلل من خطر الاصطدام بالعمال أو المعدات الأخرى", "غير ملزم إذا كان الموقع خاليًا مؤقتًا", "يخص السائقين الجدد فقط"], correct:0},
+        {q:"مراجعة شهادة تأهيل المشغل (رخصة تشغيل الآلية) بشكل دوري:", opts:["تضمن مواكبة المشغل لأحدث معايير السلامة والتشغيل", "إجراء غير ضروري بعد الحصول على الشهادة الأولى", "تخص المشغلين الجدد فقط"], correct:0},
+        {q:"ثقافة السلامة في موقع العمل تعني بشكل أساسي:", opts:["التزام الجميع من مشغلين وعمال ومشرفين بإجراءات السلامة باستمرار", "مسؤولية المشرف وحده دون العمال", "إجراءات تُطبق فقط عند التفتيش"], correct:0}
+        ],
+      },
+      {
+        id: "part2",
+        name: "الجزء الثاني",
+        meta: "سلامة الحمولة وموقع العمل",
+        questions: [
+      {q:"زيادة الحمولة عن الحد الأقصى المسموح للآلية الثقيلة تؤدي إلى:", opts:["زيادة خطر فقدان التوازن والانقلاب", "تحسين ثبات الآلية", "لا تأثير يذكر على الأداء"], correct:0},
+        {q:"مركز الثقل المرتفع في بعض الآليات الثقيلة (كالحفارات) يزيد من خطر:", opts:["الانقلاب عند العمل على أرض غير مستوية", "تحسن الثبات في جميع الحالات", "لا يوجد أي خطر إضافي"], correct:0},
+        {q:"عند رفع حمولة بواسطة رافعة، توزيع الوزن غير المتوازن يسبب:", opts:["زيادة خطر الانقلاب أو فقدان السيطرة على الحمل", "تحسين استقرار الرافعة", "لا يوجد أي تأثير على السلامة"], correct:0},
+        {q:"استخدام الدعامات الجانبية (Outriggers) في الرافعات يهدف إلى:", opts:["زيادة قاعدة الارتكاز وتحسين الثبات أثناء الرفع", "تسريع عملية الرفع فقط", "لا فائدة عملية منها"], correct:0},
+        {q:"العمل بآلية ثقيلة على منحدر جانبي يستوجب:", opts:["تخفيف السرعة والانتباه لخطر الانقلاب الجانبي", "زيادة سرعة العمل لإنهائه بسرعة", "لا حاجة لأي احتياط إضافي"], correct:0},
+        {q:"تثبيت الحمولة بشكل آمن قبل نقلها بآلية ثقيلة يمنع:", opts:["انزلاق الحمولة أو سقوطها أثناء الحركة", "لا فائدة منه إذا كانت المسافة قصيرة", "يبطئ العمل دون داعٍ"], correct:0},
+        {q:"رفع حمولة تتجاوز السعة المصرح بها للرافعة:", opts:["خطر جسيم يهدد استقرار الرافعة وسلامة العاملين", "مقبول إذا تمت العملية ببطء", "لا يشكل أي خطورة إضافية"], correct:0},
+        {q:"العمل بالآلية الثقيلة على أرض رخوة أو غير متماسكة:", opts:["يزيد خطر الغرز أو فقدان التوازن ويستدعي الحذر", "لا يشكل أي فرق عن الأرض الصلبة", "يحسن من ثبات الآلية"], correct:0},
+        {q:"توزيع الحمولة على المحاور بشكل غير متوازن في مركبة نقل ثقيلة:", opts:["يؤثر سلبًا على التحكم والتوجيه أثناء القيادة", "لا علاقة له بالتحكم بالمركبة", "يحسن من عملية الفرملة"], correct:0},
+        {q:"قبل رفع أي حمل، التأكد من وزنه الفعلي مقارنة بقدرة الرافعة:", opts:["إجراء سلامة أساسي لتفادي تجاوز السعة القصوى", "خطوة غير ضرورية إذا بدا الحمل خفيفًا", "مسؤولية فريق التحميل فقط"], correct:0},
+      {q:"قبل بدء العمل في موقع إنشائي، الأصح التأكد من:", opts:["خلو منطقة العمل من العمال والعوائق غير المرئية كالكابلات والأنابيب", "بدء العمل مباشرة دون تحقق", "الاعتماد على تقدير سابق للموقع فقط"], correct:0},
+        {q:"وجود حواجز أو أشرطة تحذيرية حول منطقة عمل الآلية الثقيلة:", opts:["تحمي العمال والمارة من الدخول لمنطقة الخطر", "غير ضرورية إذا كان الموقع نهارًا", "تخص المواقع الكبيرة فقط"], correct:0},
+        {q:"عند اكتشاف كابل كهربائي أو أنبوب غاز أثناء الحفر، الأصح:", opts:["التوقف فورًا وإبلاغ الجهات المختصة قبل المتابعة", "الاستمرار بالحفر بحذر أكبر", "تجاهل الأمر إذا لم يظهر أي خطر مباشر"], correct:0},
+        {q:"التنسيق بين مشغلي الآليات المختلفة العاملة في نفس الموقع يهدف إلى:", opts:["تفادي التصادم أو التداخل الخطر بين المعدات", "لا فائدة منه إذا كان الموقع واسعًا", "يخص المشرف فقط دون المشغلين"], correct:0},
+        {q:"العمل في مواقع الإنشاءات ليلًا يستوجب:", opts:["توفير إضاءة كافية وأضواء تحذيرية إضافية على الآليات", "نفس إجراءات العمل النهاري دون أي تعديل", "تجنب استخدام أي إضاءة إضافية لتوفير الطاقة"], correct:0},
+        {q:"عند اقتراب آلية ثقيلة من حافة حفرة عميقة، الأصح:", opts:["الحفاظ على مسافة آمنة ومعرفة استقرار التربة قبل الاقتراب", "الاقتراب لأقصى درجة لتسريع العمل", "لا داعٍ لأي احتياط في المواقع الصغيرة"], correct:0},
+        {q:"ارتداء السترة العاكسة لجميع العاملين في موقع تعمل فيه آليات ثقيلة:", opts:["يزيد من وضوحهم لمشغلي الآليات ويقلل خطر الحوادث", "أمر شكلي لا يؤثر على السلامة", "يخص العمال الجدد فقط"], correct:0},
+        {q:"توقف تشغيل الآلية الثقيلة عند اقتراب عمال دون إذن أو تنسيق مسبق:", opts:["إجراء سلامة صحيح لحين التأكد من الوضع", "غير ضروري إذا كانت الآلية بطيئة الحركة", "يعطل سير العمل دون داعٍ"], correct:0},
+        {q:"وضع لافتات تحذيرية واضحة عند مداخل مواقع الإنشاء:", opts:["تنبه المارة والمركبات لوجود آليات ثقيلة قيد العمل", "لا فائدة منها في المواقع المسيّجة بالكامل", "تخص المواقع الحكومية فقط"], correct:0},
+        {q:"عند انتهاء نوبة العمل، ركن الآلية الثقيلة بشكل آمن يشمل:", opts:["إنزال الذراع أو الملحقات على الأرض وتفعيل فرامل التوقف", "تركها بوضعها كما هي دون أي إجراء", "ترك المحرك يعمل طوال الليل"], correct:0},
+      {q:"قبل فحص أي نظام هيدروليكي في الآلية، الأصح:", opts:["إيقاف تشغيل المحرك وتفريغ الضغط أولًا", "الفحص أثناء تشغيل النظام لتوفير الوقت", "لا داعٍ لإيقاف المحرك إذا كان الفحص سريعًا"], correct:0},
+        {q:"تسرب الزيت الهيدروليكي من أحد الأنابيب يستدعي:", opts:["إيقاف التشغيل ومعالجة التسرب قبل المتابعة", "الاستمرار بالعمل حتى نهاية المهمة", "إضافة زيت جديد فقط دون فحص السبب"], correct:0},
+        {q:"فحص مستوى الزيت الهيدروليكي بشكل دوري يساعد على:", opts:["ضمان كفاءة عمل الأذرع والملحقات المتصلة بالنظام", "لا علاقة له بأداء الآلية", "تخفيف وزن الآلية فقط"], correct:0},
+        {q:"استبدال الفلاتر الهيدروليكية وفق الجدول الزمني الموصى به يمنع:", opts:["تلف مكونات النظام الهيدروليكي بسبب الشوائب", "زيادة استهلاك الوقود فقط", "لا يوجد أي تأثير يذكر"], correct:0},
+        {q:"سماع صوت غير معتاد من النظام الهيدروليكي أثناء التشغيل:", opts:["مؤشر يستدعي التوقف والفحص", "أمر طبيعي يمكن تجاهله", "يزول تلقائيًا مع الاستمرار بالعمل"], correct:0},
+        {q:"فحص حالة الإطارات والمكابح بشكل دوري في الآليات الثقيلة:", opts:["ضروري لضمان التحكم والفرملة الآمنة أثناء التشغيل", "غير مهم إذا كانت الآلية تعمل داخل الموقع فقط", "يكفي إجراؤه مرة واحدة عند الشراء"], correct:0},
+        {q:"تشحيم المفاصل والأجزاء المتحركة في الآلية الثقيلة بانتظام:", opts:["يقلل من الاحتكاك ويطيل عمر الأجزاء الميكانيكية", "غير ضروري في الآليات الحديثة", "يزيد من استهلاك الوقود دون فائدة"], correct:0},
+        {q:"عند ظهور مؤشر تحذيري على لوحة القيادة أثناء التشغيل، الأصح:", opts:["التوقف والتحقق من سبب التحذير قبل المتابعة", "تجاهله إذا كانت الآلية تعمل بشكل طبيعي ظاهريًا", "إيقاف المؤشر يدويًا دون فحص"], correct:0},
+        {q:"سجل الصيانة الدوري للآلية الثقيلة يساعد على:", opts:["تتبع الأعطال والتنبؤ بالمشاكل قبل تفاقمها", "لا فائدة عملية منه", "زيادة الأعباء الإدارية فقط دون قيمة"], correct:0},
+        {q:"استخدام قطع غيار غير مطابقة للمواصفات في النظام الهيدروليكي:", opts:["قد يؤدي إلى أعطال خطيرة أو فشل النظام", "لا يشكل أي فرق طالما القطعة تتناسب حجمًا", "يحسن أداء النظام في بعض الحالات"], correct:0},
+      {q:"العمل بآلية ثقيلة بالقرب من خط أنابيب غاز مدفون يستوجب:", opts:["التأكد من موقعه الدقيق قبل الحفر والتنسيق مع الجهات المختصة", "الحفر مباشرة والاعتماد على الحذر فقط", "لا داعٍ لأي إجراء إضافي إذا كان العمق كبيرًا"], correct:0},
+        {q:"العمل قرب حافة منحدر أو جرف يستدعي من مشغل الآلية:", opts:["الحفاظ على مسافة آمنة ومعرفة استقرار التربة", "الاقتراب لأقصى درجة لإنجاز العمل بسرعة", "لا حاجة لأي احتياط في الطقس الجاف"], correct:0},
+        {q:"العمل في طقس عاصف بآلية ذات ذراع مرتفع (كالرافعة البرجية):", opts:["قد يستدعي إيقاف العمل حسب حدود السرعة الآمنة للرياح المحددة بدليل التشغيل", "لا يتأثر بالرياح إطلاقًا", "يجب زيادة سرعة الرفع لإنهاء العمل بسرعة"], correct:0},
+        {q:"العمل بالقرب من مسطح مائي أو منطقة رطبة بآلية ثقيلة:", opts:["يزيد خطر الانزلاق أو الغرز ويستدعي حذرًا إضافيًا", "لا يشكل أي فرق عن الأرض الجافة", "يحسن من تماسك الآلية"], correct:0},
+        {q:"التعرض المستمر للضوضاء العالية الناتجة عن تشغيل الآليات الثقيلة يستدعي:", opts:["استخدام واقيات السمع المناسبة", "لا داعٍ لأي إجراء وقائي", "يخص العمال فقط دون المشغل"], correct:0},
+        {q:"العمل في درجات حرارة مرتفعة جدًا لفترات طويلة داخل مقصورة الآلية:", opts:["يزيد من التعب ويستدعي فترات راحة منتظمة وترطيبًا كافيًا", "لا يؤثر على أداء المشغل", "يحسن من التركيز أثناء العمل"], correct:0},
+        {q:"عند العمل ليلًا في موقع سيئ الإضاءة، الأصح:", opts:["توفير إضاءة كافية للموقع وأضواء عمل على الآلية نفسها", "الاعتماد على أضواء الآلية الأمامية فقط", "تأجيل أي إجراءات سلامة إضافية لليوم التالي"], correct:0},
+        {q:"العمل بالقرب من خط سكة حديد نشط يستوجب:", opts:["التنسيق المسبق مع الجهة المسؤولة عن السكة والتأكد من توقف الحركة أو أخذ الاحتياطات اللازمة", "العمل بشكل طبيعي دون تنسيق", "الاعتماد فقط على مراقبة القطارات بالعين"], correct:0},
+        {q:"تخزين الوقود أو المواد القابلة للاشتعال بالقرب من موقع تشغيل الآليات:", opts:["يجب أن يكون في مكان آمن بعيد عن مصادر الحرارة والشرر", "لا داعٍ لأي احتياط خاص", "يفضل تخزينه قرب الآلية لسهولة التزود"], correct:0},
+        {q:"وجود خطة طوارئ واضحة في موقع العمل تشمل الآليات الثقيلة:", opts:["تسرّع الاستجابة الآمنة عند وقوع أي حادث", "أمر غير ضروري في المواقع الصغيرة", "مسؤولية فردية لكل مشغل دون تنسيق"], correct:0},
+        ],
+      },
+      {
+        id: "part3",
+        name: "الجزء الثالث",
+        meta: "القيادة والنقل على الطريق",
+        questions: [
+      {q:"شاخصة تمنع مرور المركبات التي يزيد ارتفاعها عن حد معين تعني على مشغل الآلية الثقيلة:", opts:["التأكد من ارتفاع مركبته قبل المرور من تحتها", "تجاهلها إذا كان الطريق فارغًا", "المرور بحذر دون التحقق من الارتفاع"], correct:0, sign:"heightLimit", signParam:"4.2"},
+        {q:"شاخصة تمنع مرور المركبات التي يزيد وزنها عن حد معين تخص بشكل خاص:", opts:["الشاحنات والآليات الثقيلة", "المركبات الخاصة الصغيرة فقط", "الدراجات النارية"], correct:0, sign:"weightLimit", signParam:"12"},
+        {q:"عند وجود جسر يحدد وزنًا أقصى مسموحًا للعبور، الأصح لمركبة ثقيلة تتجاوزه:", opts:["البحث عن مسار بديل مناسب لوزنها", "العبور بحذر رغم تجاوز الوزن المحدد", "تخفيف السرعة فقط دون تغيير المسار"], correct:0},
+        {q:"نقل حمولة تتجاوز الأبعاد القياسية (عريضة أو طويلة) يستوجب عادة:", opts:["الحصول على تصريح خاص ووضع علامات تحذيرية واضحة", "لا يحتاج لأي إجراء إضافي", "يكفي إبلاغ الشرطة شفهيًا فقط"], correct:0},
+        {q:"استخدام مركبة مرافقة (Escort vehicle) عند نقل حمولة زائدة الأبعاد يهدف إلى:", opts:["تنبيه مستخدمي الطريق الآخرين وتحسين السلامة", "لا فائدة عملية منه", "تسريع الرحلة فقط"], correct:0},
+        {q:"علامات تحذيرية (حمولة عريضة/طويلة) الموضوعة على المركبة الناقلة:", opts:["تنبه السائقين الآخرين لأخذ الحيطة عند الاقتراب أو التجاوز", "مجرد إجراء شكلي بلا أهمية", "تخص فقط النقل الليلي"], correct:0},
+        {q:"محطات وزن المركبات (الميزان العام) على الطرق تهدف إلى:", opts:["التأكد من التزام المركبات الثقيلة بالحمولة القانونية المسموحة", "قياس سرعة المركبات فقط", "لا علاقة لها بسلامة الطريق"], correct:0},
+        {q:"تجاوز الوزن الإجمالي المسموح للمحور الواحد في الشاحنة الثقيلة:", opts:["يزيد الضرر على الطريق ويؤثر على التحكم والفرملة", "لا يشكل أي تأثير على الطريق أو القيادة", "يحسن من ثبات المركبة"], correct:0},
+        {q:"عند المرور تحت خطوط كهرباء علوية بآلية ذات ذراع مرتفع (كرافعة):", opts:["يجب التأكد من وجود مسافة أمان كافية من الخطوط", "لا داعٍ لأي احتياط إن كانت الخطوط مرتفعة نسبيًا", "يمكن رفع الذراع دون قيود بالقرب من الخطوط"], correct:0},
+        {q:"الالتزام بساعات محددة لحركة الآليات الثقيلة داخل المدن (إن وجدت) يهدف إلى:", opts:["تقليل الازدحام والضرر على الطرق خلال ساعات الذروة", "لا فائدة منه", "زيادة سرعة الحركة داخل المدن فقط"], correct:0},
+      {q:"نقل آلية ثقيلة على شاحنة نقل متخصصة (Low-bed) يستوجب:", opts:["تثبيتها بشكل آمن باستخدام السلاسل أو الأربطة المخصصة", "تركها دون تثبيت إذا كانت المسافة قصيرة", "الاعتماد فقط على وزنها لمنع الحركة"], correct:0},
+        {q:"عند نقل حمولة زائدة الوزن على الطرق العامة، غالبًا يلزم:", opts:["الحصول على تصريح رسمي مسبق من الجهة المختصة", "لا يلزم أي تصريح إذا كانت الرحلة قصيرة", "يكفي إخطار السائقين الآخرين شفهيًا"], correct:0},
+        {q:"اختيار مسار النقل لحمولة زائدة الأبعاد يجب أن يراعي:", opts:["الجسور والأنفاق والمنعطفات التي قد تعيق مرورها بأمان", "أقصر مسافة فقط بغض النظر عن العوائق", "لا حاجة لتخطيط مسبق للمسار"], correct:0},
+        {q:"التوقيت المناسب لنقل الحمولات الثقيلة زائدة الأبعاد داخل المدن غالبًا يكون:", opts:["خارج ساعات الذروة لتقليل تأثيرها على حركة السير", "خلال ساعات الذروة لضمان مرافقة أكبر عدد من المركبات", "لا فرق بين الأوقات المختلفة"], correct:0},
+        {q:"فحص ارتفاع الحمولة الكلي (المركبة + الحمولة) قبل الانطلاق يهدف إلى:", opts:["تجنب الاصطدام بالجسور أو الأنفاق منخفضة الارتفاع", "لا فائدة منه إذا كان السائق يعرف الطريق", "تحسين استهلاك الوقود فقط"], correct:0},
+        {q:"عند نقل آلية ثقيلة، وضع أعلام أو لوحات تحذيرية على أطراف الحمولة البارزة:", opts:["ينبه السائقين الآخرين لأبعاد الحمولة الفعلية", "إجراء غير ضروري نهارًا", "يخص النقل الدولي فقط"], correct:0},
+        {q:"قائد المركبة الناقلة لآلية ثقيلة يجب أن يمتلك:", opts:["رخصة قيادة من الفئة المناسبة لوزن وحجم المركبة الناقلة", "أي رخصة قيادة عادية بغض النظر عن الفئة", "خبرة عملية دون الحاجة لرخصة مطابقة"], correct:0},
+        {q:"فحص تثبيت الحمولة أثناء التوقفات على طول الطريق يساعد على:", opts:["اكتشاف أي ارتخاء في الأربطة قبل تفاقم الخطر", "لا فائدة منه إذا كان التثبيت الأولي جيدًا", "إجراء اختياري بالكامل"], correct:0},
+        {q:"عند نقل آليات لها أجزاء بارزة (كذراع الحفارة)، الأصح:", opts:["تثبيت الأجزاء البارزة أو إزالتها إن أمكن قبل النقل", "تركها كما هي أثناء النقل", "الاعتماد فقط على انتباه السائقين الآخرين"], correct:0},
+        {q:"التزام مركبة النقل الثقيل بحد السرعة المخصص لها (غالبًا أقل من المركبات الخفيفة):", opts:["إجراء سلامة ضروري بسبب وزنها وطول مسافة توقفها", "غير ضروري إذا كان الطريق مستقيمًا", "يخص الطرق الجبلية فقط"], correct:0},
+      {q:"مسافة توقف المركبات الثقيلة عند نفس السرعة مقارنة بالمركبات الخفيفة تكون:", opts:["أطول بسبب زيادة الوزن الكلي", "أقصر بسبب قوة المكابح", "متساوية تمامًا في جميع الأحوال"], correct:0},
+        {q:"عند القيادة خلف مركبة ثقيلة، يُنصح بزيادة مسافة الأمان بسبب:", opts:["صعوبة رؤية الطريق أمامها وطول مسافة توقفها", "عدم وجود أي تأثير يذكر", "أن المركبات الثقيلة تتوقف دائمًا أسرع"], correct:0},
+        {q:"ظاهرة انزلاق المقطورة (Jackknifing) تحدث غالبًا بسبب:", opts:["الفرملة المفاجئة أو المناورة الحادة عند سرعة عالية", "القيادة بسرعة منخفضة جدًا فقط", "لا علاقة لها بأسلوب القيادة"], correct:0},
+        {q:"استخدام فرامل المحرك (Engine brake) في المنحدرات الطويلة يهدف إلى:", opts:["تقليل الحمل على المكابح الرئيسية ومنع سخونتها الزائدة", "زيادة سرعة النزول", "لا فائدة منه على المنحدرات"], correct:0},
+        {q:"سخونة المكابح الزائدة نتيجة الاستخدام المتكرر في المنحدرات قد تؤدي إلى:", opts:["ضعف كفاءة الفرملة أو فقدانها مؤقتًا", "تحسين أداء الفرملة", "لا يوجد أي تأثير سلبي"], correct:0},
+        {q:"عند النزول من منحدر طويل بمركبة ثقيلة محملة، الأصح:", opts:["استخدام غيار منخفض مناسب قبل بدء النزول", "استخدام الغيار المحايد لتوفير الوقود", "الاعتماد على المكابح فقط طوال النزول"], correct:0},
+        {q:"فحص نظام الفرامل الهوائي (Air brakes) قبل الانطلاق يعتبر:", opts:["إجراء سلامة أساسي في المركبات الثقيلة التي تعتمد عليه", "غير ضروري إذا كانت الرحلة قصيرة", "يخص السائقين الجدد فقط"], correct:0},
+        {q:"انفجار إطار في مركبة ثقيلة أثناء السير يستوجب:", opts:["الإمساك بالمقود بثبات والتباطؤ التدريجي دون فرملة مفاجئة", "الفرملة المفاجئة القوية فورًا", "زيادة السرعة لتفادي فقدان التوازن"], correct:0},
+        {q:"تجاوز مركبة ثقيلة لمركبة أخرى يستغرق وقتًا:", opts:["أطول بسبب طولها ووزنها، فيجب توفر مسافة كافية", "أقصر من المركبات الصغيرة", "لا فرق يذكر عن المركبات الصغيرة"], correct:0},
+        {q:"القيادة بحذر إضافي عند اقتراب مركبة ثقيلة من تقاطع أو دوار تعود إلى:", opts:["نصف قطر انعطافها الكبير وحاجتها لمساحة أوسع", "عدم قدرتها على التوقف إطلاقًا", "لا يوجد أي سبب حقيقي لذلك"], correct:0},
+        ],
+      }
+    ],
+  },
+];
+
+// ---------- Normalize categories that are split into أجزاء ----------
+// For any category with `parts`, build a flat `questions` array (all parts combined)
+// so the rest of the app (exam list totals, full-exam mode) keeps working as before.
+CATEGORIES.forEach(cat => {
+  if(cat.parts){
+    cat.questions = cat.parts.flatMap(p => p.questions);
+  }
+});
+
+// ---------- State ----------
+let currentSource = null;    // {name, questions} of the quiz in progress (used for retry)
+let questions = [];
+let idx = 0;
+let answers = [];
+let currentOptions = [];
+let currentCorrectIndex = -1;
+
+// ---------- Elements ----------
+const screenHome = document.getElementById('screen-home');
+const screenQuiz = document.getElementById('screen-quiz');
+const screenResult = document.getElementById('screen-result');
+const catGrid = document.getElementById('cat-grid');
+const examList = document.getElementById('exam-list');
+const tabGrid = document.getElementById('tab-grid');
+const tabList = document.getElementById('tab-list');
+
+function showScreen(el){
+  [screenHome, screenQuiz, screenResult].forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ---------- Build category grid ----------
+// "الفئات" tab always opens the full 100-question exam for the category —
+// the part-by-part breakdown only appears under "الاختبارات".
+function renderCategories(){
+  catGrid.innerHTML = '';
+  CATEGORIES.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-card';
+    btn.innerHTML = `
+      <div class="cat-num">${cat.num}</div>
+      <div class="cat-name">${cat.name}</div>
+      <div class="cat-meta">${cat.meta}</div>
+    `;
+    btn.addEventListener('click', () => startQuiz(cat.name, cat.questions));
+    catGrid.appendChild(btn);
+  });
+}
+renderCategories();
+
+// ---------- Build exam list (one row per exam: whole category, or per جزء) ----------
+function renderExamList(){
+  examList.innerHTML = '';
+  let n = 0;
+  CATEGORIES.forEach(cat => {
+    if(cat.parts){
+      cat.parts.forEach(part => {
+        n++;
+        const card = document.createElement('button');
+        card.className = 'test-card';
+        card.innerHTML = `
+          <div class="test-left">
+            <div class="test-num">${n}</div>
+            <div>
+              <div class="test-name">${cat.name} · ${part.name}</div>
+              <div class="test-meta">${part.meta} · ${part.questions.length} سؤال</div>
+            </div>
+          </div>
+          <div class="test-arrow">‹</div>
+        `;
+        card.addEventListener('click', () => startQuiz(`${cat.name} - ${part.name}`, part.questions));
+        examList.appendChild(card);
+      });
+      n++;
+      const fullCard = document.createElement('button');
+      fullCard.className = 'test-card';
+      fullCard.innerHTML = `
+        <div class="test-left">
+          <div class="test-num">${n}</div>
+          <div>
+            <div class="test-name">امتحان فئة ${cat.name} (شامل)</div>
+            <div class="test-meta">${cat.questions.length} سؤال</div>
+          </div>
+        </div>
+        <div class="test-arrow">‹</div>
+      `;
+      fullCard.addEventListener('click', () => startQuiz(`${cat.name} - شامل`, cat.questions));
+      examList.appendChild(fullCard);
+    } else {
+      n++;
+      const card = document.createElement('button');
+      card.className = 'test-card';
+      card.innerHTML = `
+        <div class="test-left">
+          <div class="test-num">${n}</div>
+          <div>
+            <div class="test-name">امتحان فئة ${cat.name}</div>
+            <div class="test-meta">${cat.questions.length} سؤال</div>
+          </div>
+        </div>
+        <div class="test-arrow">‹</div>
+      `;
+      card.addEventListener('click', () => startQuiz(cat.name, cat.questions));
+      examList.appendChild(card);
+    }
+  });
+}
+renderExamList();
+
+tabGrid.addEventListener('click', () => {
+  tabGrid.classList.add('active');
+  tabList.classList.remove('active');
+  catGrid.style.display = '';
+  examList.style.display = 'none';
+});
+tabList.addEventListener('click', () => {
+  tabList.classList.add('active');
+  tabGrid.classList.remove('active');
+  examList.style.display = '';
+  catGrid.style.display = 'none';
+});
+
+function shuffle(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function startQuiz(name, qs){
+  currentSource = { name, questions: qs };
+  questions = shuffle(qs);
+  idx = 0;
+  answers = [];
+  document.getElementById('prog-cat').textContent = `${name} · اختبار`;
+  document.getElementById('crumb-test').textContent = `اختبار ${name}`;
+  showScreen(screenQuiz);
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const total = questions.length;
+  const q = questions[idx];
+  document.getElementById('q-eyebrow').textContent = `السؤال ${idx+1}`;
+  document.getElementById('prog-text').textContent = `السؤال ${idx+1} من ${total}`;
+  document.getElementById('q-text').textContent = q.q;
+
+  const signBox = document.getElementById('q-sign');
+  if(q.sign){
+    signBox.innerHTML = SIGNS(q.sign, q.signParam);
+    signBox.style.display = 'flex';
+  } else {
+    signBox.innerHTML = '';
+    signBox.style.display = 'none';
+  }
+
+  const pct = (idx/total)*100;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-car').style.right = pct + '%';
+
+  // shuffle option order so the correct answer isn't always in the same spot
+  const order = shuffle(q.opts.map((_, i) => i));
+  currentOptions = order.map(i => q.opts[i]);
+  currentCorrectIndex = order.indexOf(q.correct);
+
+  const optsWrap = document.getElementById('q-options');
+  optsWrap.innerHTML = '';
+  optsWrap.dataset.locked = '0';
+  currentOptions.forEach((text, i) => {
+    const div = document.createElement('div');
+    div.className = 'opt';
+    div.innerHTML = `<span class="dot"></span><span>${text}</span>`;
+    div.addEventListener('click', () => selectOption(i, div));
+    optsWrap.appendChild(div);
+  });
+
+  document.getElementById('btn-next').disabled = true;
+  document.getElementById('btn-next').textContent = (idx === total-1) ? 'عرض النتيجة' : 'السؤال التالي';
+}
+
+function selectOption(choiceIdx){
+  const q = questions[idx];
+  const optsWrap = document.getElementById('q-options');
+  if(optsWrap.dataset.locked === '1') return;
+  optsWrap.dataset.locked = '1';
+
+  const isCorrect = choiceIdx === currentCorrectIndex;
+  [...optsWrap.children].forEach((child, i) => {
+    if(i === currentCorrectIndex) child.classList.add('correct');
+    if(i === choiceIdx && !isCorrect) child.classList.add('wrong');
+    if(i === choiceIdx) child.classList.add('selected');
+  });
+
+  answers.push({
+    question: q.q,
+    selectedText: currentOptions[choiceIdx],
+    correctText: currentOptions[currentCorrectIndex],
+    correct: isCorrect
+  });
+
+  document.getElementById('btn-next').disabled = false;
+}
+
+document.getElementById('btn-next').addEventListener('click', () => {
+  if(idx < questions.length - 1){
+    idx++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+});
+
+document.getElementById('btn-quit').addEventListener('click', () => showScreen(screenHome));
+document.getElementById('crumb-home-2').addEventListener('click', () => showScreen(screenHome));
+
+function showResults(){
+  const total = answers.length;
+  const correctCount = answers.filter(a => a.correct).length;
+  const pct = Math.round((correctCount/total)*100);
+  const passed = pct >= 70;
+
+  document.getElementById('result-icon').textContent = passed ? '✅' : '❌';
+  document.getElementById('result-icon').className = 'result-icon ' + (passed ? 'pass' : 'fail');
+  document.getElementById('result-title').textContent = passed ? 'مبروك، ناجح!' : 'للأسف، راسب';
+  document.getElementById('result-score').textContent = `${correctCount}/${total}`;
+  document.getElementById('result-sub').textContent = `نسبة النجاح ${pct}% — الحد الأدنى للنجاح 70%`;
+
+  const reviewList = document.getElementById('review-list');
+  reviewList.innerHTML = '';
+  answers.forEach((a, i) => {
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (a.correct ? 'ok' : 'bad');
+    div.innerHTML = `
+      <div class="review-q">${i+1}. ${a.question}</div>
+      <div class="review-a">إجابتك: ${a.selectedText}${a.correct ? '' : ' — الصحيح: ' + a.correctText}</div>
+    `;
+    reviewList.appendChild(div);
+  });
+
+  showScreen(screenResult);
+}
+
+document.getElementById('btn-retry').addEventListener('click', () => startQuiz(currentSource.name, currentSource.questions));
+document.getElementById('btn-back-tests').addEventListener('click', () => showScreen(screenHome));
+</script>
+</body>
+</html>
